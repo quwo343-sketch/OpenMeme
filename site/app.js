@@ -3,10 +3,11 @@
     zh: {
       nav_gallery: '画廊',
       nav_timeline: '编年史',
+      nav_guestbook: '留言墙',
       btn_submit: '投稿入馆',
       hero_eyebrow: 'OPEN-SOURCE CULTURAL ARCHIVE · EST. 2026',
       hero_title: '人类互联网梗档案馆',
-      hero_subtitle: '收录人类的一切抽象、谐音、名场面与黑话。用 Git 永久存档，开源共建。',
+      hero_subtitle: '永久开放 · 全球投稿 · 爱与和平 · 永不盈利。收录人类的一切抽象、谐音、名场面与黑话。',
       search_placeholder: '搜索梗名、谐音、台词、标签或年份…',
       btn_random: '随机一梗',
       filter_all: '全部',
@@ -20,18 +21,57 @@
       cat_image: '图像表情',
       empty_title: '档案馆暂无此条记录',
       empty_desc: '换个关键词试试，或提交 PR 把这条梗供奉进馆。',
-      footer_tagline: '人类互联网梗开源档案馆 · MIT / CC BY-SA 4.0',
+      footer_tagline: '永久开放 · 全球投稿 · 爱与和平 · 永不盈利 · 全球人民大团圆',
       footer_contribute: '投稿规范',
+      manifesto_eyebrow: 'OPENMEME CHARTER · 馆藏宣言',
+      manifesto_title: '永久开放 · 爱与和平 · 全球人民大团圆',
+      manifesto_seal: '永不盈利',
+      manifesto_lead: '本档案馆永久向全世界开放，支持来自地球每一个角落的投稿；推崇爱与和平，永不盈利、无广告、无付费墙，愿全人类的笑声在此相逢。',
+      p1_t: '永久开放',
+      p1_d: '代码与梗档案永久开源',
+      p2_t: '全球投稿',
+      p2_d: '跨越语言与国界共同记录',
+      p3_t: '爱与和平',
+      p3_d: '用幽默连接彼此，拒绝仇恨',
+      p4_t: '绝不盈利',
+      p4_d: '纯为爱发电，无商业付费墙',
+      gb_title: '全球留言墙',
+      gb_gh_btn: '用 GitHub 账号评论 ↗',
+      gb_nick_ph: '你的昵称（如：来自上海的网友）',
+      gb_msg_ph: '留下你最爱的梗、问候或对档案馆的寄语…（爱与和平）',
+      gb_submit: '发表留言',
+      gb_loading: '正在加载全球留言…',
+      gb_empty: '还没有人留言，来当全球第一位留墨的访客吧！',
+      gb_need_msg: '请先写下一句留言再发表。',
+      gb_relay_hint: '免登录直发中转即将上线，目前可先点右上角「用 GitHub 账号评论 ↗」立刻留言！',
+      gb_ok: '🎉 留言发表成功！',
       modal_title: '向档案馆投稿一条新梗',
-      modal_intro: 'OpenMeme 是一个由 Git 驱动的开源公共档案。抽象、谐音、影视名场面、表情包与黑话来者不拒：',
-      step1_title: '普通网友（无需懂代码）',
-      step1_desc: '在 GitHub 仓库的 Issues 中点击 “Submit a Meme”，按表单填写梗名、年份、出处与原片链接即可。',
-      step2_title: '开发者（直接提 PR）',
-      step2_desc: '在 memes/cn/ 或 memes/global/ 下新增 Markdown 档案，运行 node scripts/build.mjs --check 校验通过后提交 PR。',
-      step3_title: '入馆红线',
-      step3_desc: '收录人类一切公共文化梗与幽默演变；谢绝网暴素人、泄露隐私或恶意人身攻击内容。',
-      modal_cta_issue: '前往 GitHub 表单投稿（支持拖图）↗',
-      modal_cta_repo: '访问 GitHub 仓库',
+      modal_intro: '无需登录，直接填写即可提交馆长审核；支持抽象、谐音、名场面与黑话。',
+      f_title: '梗名',
+      p_title: '例如：华强买瓜',
+      f_year: '起源年份',
+      f_region: '归属地区',
+      f_category: '梗类型',
+      f_platform: '发源平台',
+      p_platform: 'B站 / 抖音 / 贴吧…',
+      f_summary: '释义',
+      p_summary: '简洁生动地解释这个梗是什么意思、一般怎么用…',
+      f_origin: '起源考据 / 经典台词（可选）',
+      p_origin: '最早是怎么火起来的？有什么代表性名言？',
+      f_source: '原片或出处链接（可选）',
+      f_author: '你的署名（可选）',
+      p_author: '匿名考古学家',
+      f_image: '贴合梗图（可选，自动压缩上传）',
+      f_image_pick: '选择本地图片',
+      p_image_url: '或粘贴图片链接 https://...',
+      f_submit_btn: '提交投稿（免登录）',
+      f_submitting: '正在投递至档案馆…',
+      f_dev_hint: '有 GitHub 账号？',
+      modal_cta_issue: '前往 GitHub 表单投稿 ↗',
+      modal_cta_repo: '仓库主页',
+      f_err_required: '请至少填写「梗名」和「释义」。',
+      f_err_unconfigured: '免登录中转服务尚未部署，请暂时点击下方 GitHub 链接投稿。',
+      f_ok_msg: '🎉 投稿已成功送达档案馆！馆长审核通过后将自动展示在首页。',
       meta_year: '起源年份',
       meta_platform: '发源平台',
       meta_category: '类型',
@@ -57,10 +97,11 @@
     en: {
       nav_gallery: 'Gallery',
       nav_timeline: 'Timeline',
+      nav_guestbook: 'Guestbook',
       btn_submit: 'Submit',
       hero_eyebrow: 'OPEN-SOURCE CULTURAL ARCHIVE · EST. 2026',
       hero_title: 'The Open Archive of Human Memes',
-      hero_subtitle: 'Archiving all human internet culture—absurdism, puns, viral clips, and slang. Git-versioned and community-curated.',
+      hero_subtitle: 'Permanently open, non-profit, for love, peace & global unity. Archiving all human memes together.',
       search_placeholder: 'Search titles, puns, quotes, tags, or years…',
       btn_random: 'Random',
       filter_all: 'All',
@@ -74,18 +115,57 @@
       cat_image: 'Image',
       empty_title: 'No matching artifacts found',
       empty_desc: 'Try another query, or open a PR to induct this meme into the archive.',
-      footer_tagline: 'Open-Source Archive of Human Memes · MIT / CC BY-SA 4.0',
+      footer_tagline: 'Permanently Open · Global Submissions · Love & Peace · Non-Profit · Unity of All People',
       footer_contribute: 'Contributing',
+      manifesto_eyebrow: 'OPENMEME CHARTER',
+      manifesto_title: 'Permanently Open · Love & Peace · Global Unity',
+      manifesto_seal: 'NON-PROFIT',
+      manifesto_lead: 'OpenMeme is permanently open to the whole world. We welcome submissions from every culture, champion love and peace, stay strictly non-profit with zero ads, and celebrate the laughter uniting humanity.',
+      p1_t: 'Permanently Open',
+      p1_d: 'Open-source heritage forever',
+      p2_t: 'Global Submissions',
+      p2_d: 'Every culture & language welcome',
+      p3_t: 'Love & Peace',
+      p3_d: 'Shared joy, zero hate or harm',
+      p4_t: 'Non-Profit',
+      p4_d: 'Zero ads, zero paywalls, forever',
+      gb_title: 'Global Guestbook',
+      gb_gh_btn: 'Comment on GitHub ↗',
+      gb_nick_ph: 'Your nickname (e.g. Visitor from Tokyo)',
+      gb_msg_ph: 'Share your favorite meme or say hello to the world…',
+      gb_submit: 'Post Comment',
+      gb_loading: 'Loading global comments…',
+      gb_empty: 'Be the very first visitor to sign the Global Guestbook!',
+      gb_need_msg: 'Please write a message first.',
+      gb_relay_hint: 'No-login relay is being connected—use "Comment on GitHub ↗" above in the meantime!',
+      gb_ok: '🎉 Comment posted!',
       modal_title: 'Submit a Meme to the Archive',
-      modal_intro: 'OpenMeme is a Git-powered public archive collecting absurdism, puns, viral videos, templates, and slang:',
-      step1_title: 'No-Code Submission',
-      step1_desc: 'Open a "Submit a Meme" GitHub Issue using the structured form—no Git experience needed.',
-      step2_title: 'Pull Request (Developers)',
-      step2_desc: 'Add a Markdown dossier under memes/cn/ or memes/global/, run node scripts/build.mjs --check, and open a PR.',
-      step3_title: 'Archival Guidelines',
-      step3_desc: 'We document shared internet culture, humor, and language. No harassment, doxxing, or private individuals.',
-      modal_cta_issue: 'Submit via GitHub Form (Drag & Drop Image) ↗',
-      modal_cta_repo: 'View Repository',
+      modal_intro: 'No login required. Submit absurdism, puns, viral clips, or slang directly for curator review.',
+      f_title: 'Meme Title',
+      p_title: 'e.g. Distracted Boyfriend',
+      f_year: 'Year',
+      f_region: 'Region',
+      f_category: 'Category',
+      f_platform: 'Origin Platform',
+      p_platform: 'YouTube / TikTok / Reddit…',
+      f_summary: 'Overview',
+      p_summary: 'Briefly explain what this meme means and how people use it…',
+      f_origin: 'Origin Story / Iconic Quotes (optional)',
+      p_origin: 'Where did it start? Any classic quotes?',
+      f_source: 'Source URL (optional)',
+      f_author: 'Credit / Handle (optional)',
+      p_author: 'Anonymous',
+      f_image: 'Meme Image (optional, auto-compressed)',
+      f_image_pick: 'Choose Image',
+      p_image_url: 'Or paste image URL https://...',
+      f_submit_btn: 'Submit (No Login Needed)',
+      f_submitting: 'Submitting to archive…',
+      f_dev_hint: 'Have a GitHub account?',
+      modal_cta_issue: 'Submit via GitHub Form ↗',
+      modal_cta_repo: 'Repository',
+      f_err_required: 'Please fill in both Meme Title and Overview.',
+      f_err_unconfigured: 'Relay endpoint is not configured yet. Please use the GitHub link below.',
+      f_ok_msg: '🎉 Submitted! Once approved by the curator, it will automatically appear in the gallery.',
       meta_year: 'Year',
       meta_platform: 'Origin',
       meta_category: 'Type',
@@ -321,11 +401,61 @@
       archiveMeta.textContent = '0';
     }
 
+    const isGuestbook = state.view === 'guestbook';
+    $('.filter-bar').hidden = isGuestbook;
     $('#view-gallery').hidden = state.view !== 'gallery';
     $('#view-timeline').hidden = state.view !== 'timeline';
+    $('#view-guestbook').hidden = !isGuestbook;
 
     if (state.view === 'gallery') renderGallery(items);
     if (state.view === 'timeline') renderTimeline(items);
+    if (isGuestbook) loadGuestbookComments();
+  }
+
+  let commentsLoaded = false;
+  async function loadGuestbookComments(force = false) {
+    const listEl = $('#comments-list');
+    if (commentsLoaded && !force) return;
+    listEl.innerHTML = `<p class="comments-loading">${t('gb_loading')}</p>`;
+    try {
+      const res = await fetch('https://api.github.com/repos/quwo343-sketch/OpenMeme/issues/1/comments?per_page=50');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const comments = await res.json();
+      commentsLoaded = true;
+      if (!comments.length) {
+        listEl.innerHTML = `<p class="comments-loading">${t('gb_empty')}</p>`;
+        return;
+      }
+      listEl.innerHTML = comments
+        .slice()
+        .reverse()
+        .map((c) => {
+          const dt = (c.created_at || '').slice(0, 10);
+          let author = c.user ? c.user.login : 'visitor';
+          let body = c.body || '';
+          // Pretty-format guest comments relayed via Cloudflare Worker
+          const relayMatch = body.match(/^\*\*(.+?)\*\*\s*·\s*\*.*?\*\s*\n\n([\s\S]*)$/);
+          if (relayMatch) {
+            author = relayMatch[1];
+            body = relayMatch[2];
+          }
+          const avatar = c.user && c.user.avatar_url
+            ? `<img class="comment-avatar" src="${escapeHtml(c.user.avatar_url)}" alt="" loading="lazy" />`
+            : '';
+          return `
+            <article class="comment-card">
+              <div class="comment-meta">
+                <span class="comment-author">${avatar}${escapeHtml(author)}</span>
+                <span class="comment-time">${escapeHtml(dt)}</span>
+              </div>
+              <p class="comment-body">${escapeHtml(body)}</p>
+            </article>
+          `;
+        })
+        .join('');
+    } catch {
+      listEl.innerHTML = `<p class="comments-loading">${t('gb_empty')}</p>`;
+    }
   }
 
   function openDrawer(id) {
@@ -591,6 +721,182 @@
     }
   });
 
+  // Cloudflare Worker relay endpoint for no-login public submissions
+  const SUBMIT_ENDPOINT = '';
+
+  let compressedImageDataUrl = '';
+  const submitForm = $('#submit-form');
+  const fileInput = $('#f-image-file');
+  const urlImgInput = $('#f-image-url');
+  const previewWrap = $('#upload-preview');
+  const previewImg = $('#upload-preview-img');
+  const uploadLabel = $('#upload-label');
+  const formStatus = $('#form-status');
+  const formSubmitBtn = $('#form-submit-btn');
+
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read_failed'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('decode_failed'));
+        img.onload = () => {
+          const maxSide = 900;
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            const scale = maxSide / Math.max(width, height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          resolve(dataUrl);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function clearUploadedImage() {
+    compressedImageDataUrl = '';
+    fileInput.value = '';
+    previewWrap.hidden = true;
+    previewImg.src = '';
+    uploadLabel.textContent = t('f_image_pick');
+  }
+
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    try {
+      compressedImageDataUrl = await compressImageFile(file);
+      previewImg.src = compressedImageDataUrl;
+      previewWrap.hidden = false;
+      uploadLabel.textContent = file.name.slice(0, 16);
+      urlImgInput.value = '';
+    } catch {
+      clearUploadedImage();
+    }
+  });
+
+  $('#upload-remove').addEventListener('click', clearUploadedImage);
+
+  function showFormStatus(type, msg) {
+    formStatus.className = `form-status is-${type}`;
+    formStatus.textContent = msg;
+    formStatus.hidden = false;
+  }
+
+  submitForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formStatus.hidden = true;
+
+    const title = $('#f-title').value.trim();
+    const summary = $('#f-summary').value.trim();
+    const year = Number.parseInt($('#f-year').value, 10) || new Date().getFullYear();
+
+    if (!title || !summary) {
+      showFormStatus('error', t('f_err_required'));
+      return;
+    }
+
+    if (!SUBMIT_ENDPOINT) {
+      showFormStatus('error', t('f_err_unconfigured'));
+      return;
+    }
+
+    formSubmitBtn.disabled = true;
+    formSubmitBtn.textContent = t('f_submitting');
+
+    try {
+      const payload = {
+        website: $('#f-honeypot').value,
+        title,
+        origin_year: year,
+        region: $('#f-region').value,
+        category: $('#f-category').value,
+        origin_platform: $('#f-platform').value.trim() || '互联网',
+        summary,
+        origin_story: $('#f-origin').value.trim(),
+        source_url: $('#f-source').value.trim(),
+        author: $('#f-author').value.trim() || 'anonymous',
+        image_url: urlImgInput.value.trim(),
+        image_data: compressedImageDataUrl,
+      };
+
+      const res = await fetch(SUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+
+      showFormStatus('success', t('f_ok_msg'));
+      submitForm.reset();
+      $('#f-year').value = new Date().getFullYear();
+      clearUploadedImage();
+    } catch (err) {
+      showFormStatus('error', err.message || 'Submit failed');
+    } finally {
+      formSubmitBtn.disabled = false;
+      formSubmitBtn.textContent = t('f_submit_btn');
+    }
+  });
+
+  const commentForm = $('#comment-form');
+  const cStatus = $('#c-status');
+  const cSubmitBtn = $('#c-submit-btn');
+
+  commentForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    cStatus.hidden = true;
+    const message = $('#c-msg').value.trim();
+    const nickname = $('#c-nick').value.trim();
+    if (!message) {
+      cStatus.className = 'form-status is-error';
+      cStatus.textContent = t('gb_need_msg');
+      cStatus.hidden = false;
+      return;
+    }
+    if (!SUBMIT_ENDPOINT) {
+      cStatus.className = 'form-status is-error';
+      cStatus.textContent = t('gb_relay_hint');
+      cStatus.hidden = false;
+      return;
+    }
+    cSubmitBtn.disabled = true;
+    try {
+      const endpoint = SUBMIT_ENDPOINT.replace(/\/$/, '') + '/comment';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ website: $('#c-honeypot').value, nickname, message }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      cStatus.className = 'form-status is-success';
+      cStatus.textContent = t('gb_ok');
+      cStatus.hidden = false;
+      $('#c-msg').value = '';
+      loadGuestbookComments(true);
+    } catch (err) {
+      cStatus.className = 'form-status is-error';
+      cStatus.textContent = err.message || 'Error';
+      cStatus.hidden = false;
+    } finally {
+      cSubmitBtn.disabled = false;
+    }
+  });
+
   // Auto-detect GitHub repository URL when deployed on *.github.io/<repo>/
   function resolveRepoUrl() {
     const host = window.location.hostname || '';
@@ -606,9 +912,7 @@
   const submitLink = $('#github-submit-link');
   const repoLink = $('#github-repo-link');
   if (submitLink) {
-    submitLink.href = repoUrl.endsWith('/new')
-      ? repoUrl
-      : `${repoUrl}/issues/new?template=submit-meme.yml`;
+    submitLink.href = `${repoUrl}/issues/new?template=submit-meme.yml`;
   }
   if (repoLink) {
     repoLink.href = repoUrl;
