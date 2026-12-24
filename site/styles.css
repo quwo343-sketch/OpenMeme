@@ -1,52 +1,29 @@
-/* Default: Quiet-Luxury Louvre Palace Dark Stone Gallery Wall */
+/* Aristocratic European Fine-Art Museum Theme (Deep Venetian Emerald-Slate & Palace Gold) */
 :root {
-  --bg: #171614;
-  --wall-panel: rgba(212, 178, 108, 0.06);
-  --surface: #201E1B;
-  --surface-subtle: #272420;
-  --border: #332E27;
-  --border-strong: #53493B;
-  --ink: #F2ECE0;
-  --ink-secondary: #B5AC9D;
-  --ink-muted: #847B6D;
+  --bg: #152223;
+  --surface: rgba(19, 30, 31, 0.86);
+  --surface-solid: #182526;
+  --surface-subtle: rgba(25, 39, 40, 0.82);
+  --border: rgba(212, 180, 114, 0.22);
+  --border-strong: rgba(226, 194, 128, 0.45);
+  --ink: #F3ECE0;
+  --ink-secondary: #C6BEAE;
+  --ink-muted: #938C7E;
   --accent: #C74434;
-  --accent-soft: rgba(199, 68, 52, 0.14);
-  --gold-bright: #F1D793;
-  --gold-mid: #C49B4E;
+  --accent-soft: rgba(199, 68, 52, 0.16);
+  --gold-bright: #F2DA97;
+  --gold-mid: #C9A255;
   --gold-deep: #7B5B22;
-  --gold-shadow: #3B290C;
-  --frame-mat: #F3EFE4;
-  --wall-shadow: 0 28px 50px -10px rgba(0, 0, 0, 0.78), 0 10px 22px -6px rgba(0, 0, 0, 0.6);
-  --plaque-bg: #1D1B18;
-  --plaque-border: rgba(196, 155, 78, 0.34);
-  --plaque-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
-  --topbar-bg: rgba(23, 22, 20, 0.88);
+  --plaque-bg: rgba(18, 28, 29, 0.86);
+  --plaque-border: rgba(208, 174, 102, 0.36);
+  --plaque-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  --topbar-bg: rgba(14, 22, 23, 0.78);
   --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
-}
-
-/* Optional Daylight Versailles Limestone Wing */
-[data-theme="light"] {
-  --bg: #EAE4D8;
-  --wall-panel: rgba(122, 95, 48, 0.09);
-  --surface: #F7F4EC;
-  --surface-subtle: #E1DACB;
-  --border: #D2C9B8;
-  --border-strong: #B0A38D;
-  --ink: #1B1916;
-  --ink-secondary: #565047;
-  --ink-muted: #827A6D;
-  --accent: #A93526;
-  --accent-soft: rgba(169, 53, 38, 0.08);
-  --wall-shadow: 0 24px 40px -12px rgba(24, 18, 10, 0.36), 0 8px 18px -6px rgba(24, 18, 10, 0.22);
-  --plaque-bg: #F8F5ED;
-  --plaque-border: rgba(168, 130, 62, 0.42);
-  --plaque-shadow: 0 4px 12px rgba(24, 18, 10, 0.12);
-  --topbar-bg: rgba(234, 228, 216, 0.88);
 }
 
 *, *::before, *::after {
@@ -63,27 +40,20 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
   background-color: var(--bg);
-  /* Subtle Louvre architectural palace wall paneling + warm ceiling gallery wash */
+  /* Real Krea-2 generated aristocratic European museum wall fixed across viewport */
   background-image:
-    radial-gradient(ellipse 90% 480px at 50% 0%, rgba(236, 206, 146, 0.085), transparent 72%),
-    linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), var(--wall-panel) calc(100% - 1px)),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.015) 0, transparent 100%);
-  background-size: 100% 100%, 360px 100%, 100% 100%;
-  background-position: top center, center top, center;
+    linear-gradient(180deg, rgba(10, 17, 18, 0.42) 0%, rgba(12, 20, 21, 0.22) 35%, rgba(10, 16, 17, 0.34) 100%),
+    url('./assets/museum/wall_aristocrat.jpg');
+  background-size: cover, cover;
+  background-position: center top, center top;
+  background-attachment: fixed, fixed;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-[data-theme="light"] body {
-  background-image:
-    radial-gradient(ellipse 85% 440px at 50% 0%, rgba(255, 252, 242, 0.6), transparent 70%),
-    linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), var(--wall-panel) calc(100% - 1px));
-  background-size: 100% 100%, 360px 100%;
 }
 
 a {
@@ -163,20 +133,21 @@ button {
 .view-nav {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  gap: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
 .nav-tab {
-  padding: 5px 18px;
-  border-radius: 999px;
-  font-size: 13.5px;
+  position: relative;
+  padding: 8px 2px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
   font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--ink-secondary);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .nav-tab:hover {
@@ -184,9 +155,19 @@ button {
 }
 
 .nav-tab.is-active {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  background: transparent;
+  color: var(--gold-bright);
+  box-shadow: none;
+}
+
+.nav-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--gold-mid);
 }
 
 .topbar-actions {
@@ -222,59 +203,54 @@ button {
 [data-theme="light"] .icon-moon { display: block; }
 
 .submit-btn {
-  height: 34px;
+  height: 32px;
   padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid var(--ink);
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-serif);
   font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  transition: all 0.18s ease;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  transition: all 0.2s ease;
 }
 
 .submit-btn:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: rgba(201, 162, 85, 0.16);
+  border-color: var(--gold-bright);
 }
 
-/* Hero */
+/* Aristocratic Minimalist Entrance Header */
 .hero {
-  padding: 64px 0 40px;
+  padding: 46px 0 26px;
   text-align: center;
 }
 
-.hero-eyebrow {
-  margin: 0 0 14px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.16em;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-}
-
 .hero-title {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
 .hero-subtitle {
-  margin: 0 auto 32px;
-  max-width: 560px;
-  font-size: 15.5px;
+  margin: 0 auto 24px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.22em;
   color: var(--ink-secondary);
 }
 
-/* Search row */
+/* Whisper-quiet minimalist museum search */
 .search-row {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  max-width: 640px;
+  max-width: 380px;
   margin: 0 auto;
 }
 
@@ -283,27 +259,25 @@ button {
   flex: 1;
   display: flex;
   align-items: center;
-  background: var(--surface);
+  background: rgba(14, 22, 23, 0.56);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  height: 48px;
+  border-radius: 999px;
+  height: 38px;
   padding: 0 14px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .search-box:focus-within {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(23, 22, 20, 0.06);
-}
-
-[data-theme="dark"] .search-box:focus-within {
-  box-shadow: 0 0 0 3px rgba(242, 238, 230, 0.08);
+  border-color: var(--gold-mid);
+  background: rgba(14, 22, 23, 0.82);
 }
 
 .search-icon {
-  color: var(--ink-muted);
+  color: var(--gold-mid);
+  opacity: 0.85;
   flex-shrink: 0;
-  margin-right: 10px;
+  margin-right: 8px;
 }
 
 .search-box input {
@@ -313,19 +287,20 @@ button {
   background: transparent;
   color: var(--ink);
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 13.5px;
 }
 
 .search-box input::placeholder {
   color: var(--ink-muted);
+  letter-spacing: 0.06em;
 }
 
 .search-clear {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   color: var(--ink-muted);
-  font-size: 16px;
+  font-size: 15px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -333,40 +308,28 @@ button {
 
 .search-clear:hover {
   color: var(--ink);
-  background: var(--surface-subtle);
-}
-
-.search-kbd {
-  margin-left: 8px;
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 5px;
 }
 
 .random-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 48px;
-  padding: 0 18px;
-  border-radius: 12px;
-  background: var(--surface);
+  gap: 6px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: rgba(14, 22, 23, 0.56);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
   white-space: nowrap;
   transition: all 0.2s ease;
 }
 
 .random-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--gold-mid);
+  color: var(--gold-bright);
 }
 
 /* Filter bar */
@@ -375,9 +338,10 @@ button {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
-  padding: 18px 0 24px;
-  border-top: 1px solid var(--border);
+  gap: 12px;
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
 }
 
 .filter-groups {
@@ -470,90 +434,27 @@ button {
   opacity: 1;
 }
 
-/* Ornate Baroque Louvre Palace Gilded Gold Frame (strictly uniform 4:3) */
+/* Real Krea-2 Photorealistic Palace Picture Frame Container (strictly uniform 4:3) */
 .exhibit-frame {
   position: relative;
   z-index: 1;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 3px;
-  /* Multi-stepped sculpted gilded bronze & palace gold outer molding */
-  background:
-    linear-gradient(135deg,
-      #6E4F1B 0%,
-      #C9A455 12%,
-      #F3DA94 22%,
-      #9E7730 35%,
-      #593E14 50%,
-      #C69E4E 68%,
-      #EFD48B 82%,
-      #8A6524 92%,
-      #4A320D 100%);
-  box-shadow:
-    var(--wall-shadow),
-    0 0 0 1px rgba(42, 28, 8, 0.85),
-    inset 0 2px 1px rgba(255, 245, 208, 0.55),
-    inset 0 -3px 3px rgba(34, 21, 5, 0.78),
-    inset 3px 0 3px rgba(255, 242, 198, 0.3),
-    inset -3px 0 3px rgba(34, 21, 5, 0.65);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card:hover .exhibit-frame {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
 }
 
-/* Carved Baroque inner step + beaded gold filigree ring */
-.exhibit-frame::after {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1.5px solid rgba(250, 229, 166, 0.45);
-  box-shadow:
-    inset 0 0 0 2px rgba(68, 45, 13, 0.72),
-    inset 0 0 0 3.5px rgba(226, 192, 114, 0.48);
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Four Baroque Acanthus Scroll Corner Ornaments */
-.frame-corner {
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  z-index: 4;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 2px rgba(28, 17, 4, 0.75));
-}
-
-.frame-corner.tl { top: 0; left: 0; }
-.frame-corner.tr { top: 0; right: 0; transform: scaleX(-1); }
-.frame-corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
-.frame-corner.br { bottom: 0; right: 0; transform: scale(-1, -1); }
-
-/* Recessed museum velvet lip + linen passe-partout mat (absolute so frame NEVER stretches) */
-.exhibit-mat {
-  position: absolute;
-  inset: 14px;
-  z-index: 1;
-  padding: 10px;
-  background: var(--frame-mat);
-  border: 2px solid #593E14;
-  box-shadow:
-    inset 0 0 0 1px rgba(212, 174, 98, 0.55),
-    inset 0 3px 8px rgba(24, 16, 6, 0.35),
-    0 0 0 1px rgba(245, 222, 156, 0.35);
-  display: flex;
-}
-
-/* Fixed recessed inner artwork opening (100% uniform across all 138 exhibits) */
+/* Inner artwork aperture tucked seamlessly behind the real transparent frame cutout */
 .exhibit-aperture {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: var(--frame-inset, 18% 15% 18% 15%);
+  z-index: 1;
   overflow: hidden;
-  background: #FAF8F3;
-  box-shadow: inset 0 1px 5px rgba(20, 14, 6, 0.3);
-  position: relative;
+  background: #F6F2E8;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .exhibit-aperture img {
@@ -566,30 +467,42 @@ button {
 }
 
 .card:hover .exhibit-aperture img {
-  transform: scale(1.035);
+  transform: scale(1.04);
 }
 
-/* Framed archival conceptual print for text/slang exhibits */
+/* Photorealistic transparent WebP palace frame overlay */
+.exhibit-frame-img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.72)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.48));
+}
+
+/* Framed archival print for text/slang exhibits */
 .exhibit-typo {
   width: 100%;
   height: 100%;
-  padding: 16px 18px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(circle at 50% 42%, #FDFBF6 0%, #EFE8D8 100%);
+  background: radial-gradient(circle at 50% 42%, #FAF7F0 0%, #EBE3D1 100%);
   color: #1A1713;
   position: relative;
 }
 
 .exhibit-typo-year {
   position: absolute;
-  top: 8px;
-  left: 11px;
+  top: 7px;
+  left: 9px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.5px;
   letter-spacing: 0.14em;
   color: #8A7F6E;
 }
@@ -597,9 +510,9 @@ button {
 .exhibit-typo-quote {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.48;
   color: #1A1713;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -609,45 +522,46 @@ button {
 
 .exhibit-typo-seal {
   position: absolute;
-  bottom: 8px;
-  right: 10px;
-  width: 16px;
-  height: 16px;
+  bottom: 7px;
+  right: 8px;
+  width: 15px;
+  height: 15px;
   border: 1px solid #A93526;
   border-radius: 2px;
   color: #A93526;
   font-family: var(--font-serif);
-  font-size: 8.5px;
+  font-size: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   opacity: 0.78;
 }
 
-/* Compact, Centered Engraved Museum Nameplate directly below each frame */
+/* Petite Centered Engraved Museum Nameplate directly below each ornate frame */
 .exhibit-plaque {
   position: relative;
   z-index: 1;
-  margin-top: 16px;
-  width: 72%;
-  max-width: 240px;
-  padding: 9px 14px 8px;
+  margin-top: 12px;
+  width: 66%;
+  max-width: 224px;
+  padding: 8px 12px 7px;
   background: var(--plaque-bg);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--plaque-border);
   border-radius: 2px;
-  box-shadow: var(--plaque-shadow), inset 0 0 0 1px rgba(241, 215, 147, 0.08);
+  box-shadow: var(--plaque-shadow), inset 0 0 0 1px rgba(242, 218, 151, 0.08);
   text-align: center;
-  transition: border-color 0.22s ease, transform 0.22s ease;
+  transition: border-color 0.22s ease;
 }
 
 .card:hover .exhibit-plaque {
-  border-color: var(--gold-mid);
+  border-color: var(--gold-bright);
 }
 
 .plaque-title {
-  margin: 0 0 3px;
+  margin: 0 0 2px;
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
@@ -659,7 +573,7 @@ button {
 .plaque-subline {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
   white-space: nowrap;
@@ -669,10 +583,10 @@ button {
 
 .plaque-treasure-dot {
   display: inline-block;
-  width: 5px;
-  height: 5px;
+  width: 4.5px;
+  height: 4.5px;
   border-radius: 50%;
-  background: var(--gold-mid);
+  background: var(--gold-bright);
   margin-right: 5px;
   vertical-align: middle;
 }
@@ -805,12 +719,12 @@ button {
   flex-shrink: 0;
 }
 
-/* Mona Lisa Spotlight Exhibition Room */
+/* Mona Lisa Spotlight Exhibition Room with Real Aristocratic Wall & Brass Lamp */
 .mona-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(12, 11, 10, 0.92);
+  background: rgba(8, 12, 13, 0.94);
 }
 
 .mona-room {
@@ -819,7 +733,12 @@ button {
   z-index: 70;
   display: flex;
   flex-direction: column;
-  background: #161513;
+  background-color: #101A1B;
+  background-image:
+    radial-gradient(ellipse 65% 65% at 34% 24%, rgba(255, 232, 174, 0.14), rgba(8, 13, 14, 0.72) 72%),
+    url('./assets/museum/wall_aristocrat.jpg');
+  background-size: cover, cover;
+  background-position: center, center;
   color: #F2EEE6;
   animation: monaIn 0.25s ease;
 }
@@ -832,26 +751,26 @@ button {
 .mona-spotlight {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 48% 58% at 33% 14%, rgba(255, 244, 214, 0.16), transparent 68%),
-    radial-gradient(ellipse 75% 45% at 50% 100%, rgba(0, 0, 0, 0.55), transparent 70%);
+  background: radial-gradient(ellipse 46% 58% at 33% 14%, rgba(255, 238, 188, 0.15), transparent 68%);
   pointer-events: none;
 }
 
 .mona-topbar {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 32px;
-  border-bottom: 1px solid rgba(255, 248, 232, 0.08);
+  padding: 16px 32px;
+  background: rgba(10, 16, 17, 0.55);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(212, 180, 114, 0.16);
 }
 
 .mona-counter {
   font-size: 12px;
   letter-spacing: 0.1em;
-  color: #9E9689;
+  color: #B9B09E;
 }
 
 .mona-topbar-right {
@@ -863,9 +782,10 @@ button {
 .mona-ctrl {
   width: 36px;
   height: 36px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 248, 232, 0.16);
-  color: #EAE4D9;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 180, 114, 0.28);
+  background: rgba(14, 22, 23, 0.65);
+  color: #F2ECE0;
   font-family: var(--font-mono);
   font-size: 14px;
   display: inline-flex;
@@ -875,9 +795,9 @@ button {
 }
 
 .mona-ctrl:hover {
-  border-color: #C7A566;
-  color: #FFFFFF;
-  background: rgba(255, 248, 232, 0.08);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  background: rgba(201, 162, 85, 0.14);
 }
 
 .mona-stage {
@@ -886,83 +806,51 @@ button {
   flex: 1;
   overflow-y: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  gap: 44px;
   align-items: center;
   max-width: 1220px;
   width: 100%;
   margin: 0 auto;
-  padding: 36px 40px 52px;
+  padding: 18px 40px 44px;
 }
 
-/* Grand Mona Lisa Masterpiece Hanging Wall with Brass Picture Lamp */
+/* Grand Mona Lisa Masterpiece Hanging Wall with Real Krea-2 Brass Bell Lamp */
 .mona-wall-piece {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 10px;
 }
 
-/* Sculpted Antique-Brass Museum Picture Light mounted directly above the frame */
-.picture-lamp {
+.mona-lamp-wrap {
   position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 22px;
-}
-
-.lamp-mount {
-  width: 26px;
-  height: 10px;
-  border-radius: 3px 3px 1px 1px;
-  background: linear-gradient(180deg, #E2C278 0%, #9E7732 55%, #5A4014 100%);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
-}
-
-.lamp-arm {
-  width: 4px;
-  height: 14px;
-  background: linear-gradient(90deg, #6A4D1A, #E2C278, #5C4115);
-}
-
-.lamp-hood {
-  position: relative;
+  z-index: 4;
   width: 196px;
-  height: 14px;
-  border-radius: 7px 7px 3px 3px;
-  background: linear-gradient(180deg, #F0D58C 0%, #B88E42 48%, #634616 100%);
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.72),
-    0 3px 22px rgba(255, 224, 148, 0.55),
-    inset 0 1px 1px rgba(255, 250, 225, 0.7);
+  margin-bottom: -24px;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
 }
 
-.lamp-hood::after {
-  content: '';
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: -2px;
-  height: 4px;
-  border-radius: 2px;
-  background: #FFF4D2;
-  box-shadow: 0 2px 14px 3px rgba(255, 232, 168, 0.9);
+.mona-lamp-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%);
 }
 
-/* Volumetric downward golden beam pouring from the brass lamp onto the frame & canvas */
-.lamp-beam {
+.mona-lamp-glow {
   position: absolute;
-  top: 40px;
+  top: 56%;
   left: 50%;
   transform: translateX(-50%);
-  width: 124%;
-  height: 430px;
-  background:
-    radial-gradient(ellipse 52% 62% at 50% 4%, rgba(255, 236, 178, 0.28) 0%, rgba(255, 226, 152, 0.09) 46%, transparent 78%);
-  clip-path: polygon(34% 0%, 66% 0%, 100% 100%, 0% 100%);
+  width: 560px;
+  height: 380px;
+  background: radial-gradient(ellipse 52% 60% at 50% 0%, rgba(255, 234, 174, 0.24) 0%, rgba(255, 224, 148, 0.08) 45%, transparent 76%);
+  clip-path: polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%);
   pointer-events: none;
   z-index: 3;
 }
@@ -973,76 +861,22 @@ button {
   width: 100%;
   max-width: 580px;
   aspect-ratio: 4 / 3;
-  border-radius: 3px;
-  background:
-    linear-gradient(135deg,
-      #6E4F1B 0%,
-      #CCA75A 12%,
-      #F5DD98 22%,
-      #A27B32 36%,
-      #593E14 50%,
-      #C8A050 68%,
-      #F1D78E 82%,
-      #8A6524 92%,
-      #4A320D 100%);
-  box-shadow:
-    0 38px 72px rgba(0, 0, 0, 0.85),
-    0 14px 28px rgba(0, 0, 0, 0.65),
-    0 0 0 1.5px rgba(42, 28, 8, 0.9),
-    inset 0 2px 2px rgba(255, 246, 212, 0.6),
-    inset 0 -4px 4px rgba(34, 21, 5, 0.82);
 }
 
-.mona-frame::after {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border: 2px solid rgba(250, 229, 166, 0.48);
-  box-shadow:
-    inset 0 0 0 3px rgba(68, 45, 13, 0.76),
-    inset 0 0 0 5px rgba(226, 192, 114, 0.5);
-  pointer-events: none;
-  z-index: 2;
+.mona-frame .exhibit-aperture {
+  inset: var(--frame-inset, 18% 15% 18% 15%);
 }
 
-.mona-frame .frame-corner {
-  width: 44px;
-  height: 44px;
+.mona-frame .exhibit-frame-img {
+  filter: drop-shadow(0 32px 46px rgba(0, 0, 0, 0.85)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
 }
 
-.mona-mat {
-  position: absolute;
-  inset: 22px;
-  z-index: 1;
-  padding: 18px;
-  background: #F4F0E6;
-  border: 2.5px solid #593E14;
-  box-shadow:
-    inset 0 0 0 1px rgba(212, 174, 98, 0.6),
-    inset 0 4px 12px rgba(20, 14, 6, 0.36);
+.mona-frame .exhibit-typo {
+  padding: 28px 30px;
 }
 
-.mona-aperture {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #FAF8F3;
-  box-shadow: inset 0 2px 6px rgba(20, 15, 10, 0.28);
-}
-
-.mona-aperture img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.mona-aperture .exhibit-typo {
-  padding: 32px 34px;
-}
-
-.mona-aperture .exhibit-typo-quote {
-  font-size: 24px;
+.mona-frame .exhibit-typo-quote {
+  font-size: 22px;
   -webkit-line-clamp: 4;
 }
 

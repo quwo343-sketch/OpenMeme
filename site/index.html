@@ -26,10 +26,6 @@
 
       <div class="topbar-actions">
         <button class="icon-btn" id="lang-toggle" title="Switch Language">EN</button>
-        <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle dark mode">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
         <button class="submit-btn" id="open-submit" data-i18n="btn_submit">投稿入馆</button>
       </div>
     </div>
@@ -37,26 +33,24 @@
 
   <main class="container main-content">
     <section class="hero">
-      <p class="hero-eyebrow" data-i18n="hero_eyebrow">OPEN-SOURCE CULTURAL ARCHIVE · EST. 2026</p>
-      <h1 class="hero-title" data-i18n="hero_title">人类互联网梗档案馆</h1>
-      <p class="hero-subtitle" data-i18n="hero_subtitle">收录人类的一切抽象、谐音、名场面与黑话。用 Git 永久存档，开源共建。</p>
+      <h1 class="hero-title" data-i18n="hero_title">人类互联网梗博物馆</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">永久开放 · 爱与和平 · 绝不盈利</p>
 
       <div class="search-row">
         <div class="search-box">
-          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input
             type="text"
             id="search-input"
             autocomplete="off"
-            placeholder="搜索梗名、谐音、台词、标签或年份…"
+            placeholder="搜展品…"
             data-i18n-placeholder="search_placeholder"
           />
           <button class="search-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
-          <kbd class="search-kbd">/</kbd>
         </div>
-        <button class="random-btn" id="random-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
-          <span data-i18n="btn_random">随机一梗</span>
+        <button class="random-btn" id="random-btn" title="随机巡展">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+          <span data-i18n="btn_random">随机</span>
         </button>
       </div>
     </section>

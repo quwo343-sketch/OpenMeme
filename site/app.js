@@ -7,9 +7,9 @@
       btn_submit: '投稿入馆',
       hero_eyebrow: 'OPEN-SOURCE CULTURAL MUSEUM · EST. 2026',
       hero_title: '人类互联网梗博物馆',
-      hero_subtitle: '每一个梗都是一件人类文明展品。永久开放 · 全球投稿 · 爱与和平 · 永不盈利。',
-      search_placeholder: '搜索展品名、谐音、台词、展厅或年份…',
-      btn_random: '随机巡展',
+      hero_subtitle: '永久开放 · 爱与和平 · 绝不盈利',
+      search_placeholder: '搜展品…',
+      btn_random: '随机',
       filter_all: '全部馆藏',
       filter_cn: '华语',
       filter_global: '全球',
@@ -103,9 +103,9 @@
       btn_submit: 'Donate Exhibit',
       hero_eyebrow: 'OPEN-SOURCE CULTURAL MUSEUM · EST. 2026',
       hero_title: 'The Museum of Human Memes',
-      hero_subtitle: 'Every meme is a curated exhibit of human civilization. Permanently open, non-profit, for love & peace.',
-      search_placeholder: 'Search exhibits, puns, quotes, halls, or years…',
-      btn_random: 'Random Exhibit',
+      hero_subtitle: 'Permanently Open · Love & Peace · Non-Profit',
+      search_placeholder: 'Search…',
+      btn_random: 'Random',
       filter_all: 'All',
       filter_cn: 'Chinese',
       filter_global: 'Global',
@@ -287,24 +287,26 @@
     return html;
   }
 
-  // Reusable Baroque Palace Carved Gold Corner SVG Ornament
-  const BAROQUE_CORNERS_HTML = ['tl', 'tr', 'bl', 'br']
-    .map(
-      (pos) => `<svg class="frame-corner ${pos}" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M1 1 H38 C28 1 22 5 18 11 C15 6 10 5 6 8 C10 10 11 15 8 18 C5 22 1 28 1 38 Z" fill="url(#g-${pos})" stroke="#4A320D" stroke-width="0.9"/>
-        <path d="M3 3 H27 C19 4 14 8 11 13 C8 16 4 21 3 27 Z" fill="none" stroke="#F8E6AC" stroke-width="0.9" opacity="0.85"/>
-        <circle cx="8.5" cy="8.5" r="2.6" fill="#F6E09B" stroke="#5A3E12" stroke-width="0.8"/>
-        <path d="M14 5 C19 5 23 3 29 3 M5 14 C5 19 3 23 3 29" stroke="#F5DD93" stroke-width="1" stroke-linecap="round"/>
-        <defs>
-          <linearGradient id="g-${pos}" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#F6E2A2"/>
-            <stop offset="45%" stop-color="#C89E4D"/>
-            <stop offset="100%" stop-color="#6B4C18"/>
-          </linearGradient>
-        </defs>
-      </svg>`
-    )
-    .join('');
+  // 4 Real Krea-2 Photorealistic Palace Frames with exact measured inner aperture insets
+  const MUSEUM_FRAMES = [
+    { name: 'baroque', file: './assets/museum/frame_baroque.webp', inset: '20.33% 16.75% 20.50% 16.62%' },
+    { name: 'rococo', file: './assets/museum/frame_rococo.webp', inset: '15.67% 12.38% 15.83% 12.25%' },
+    { name: 'victorian', file: './assets/museum/frame_victorian.webp', inset: '17.17% 14.12% 17.67% 13.88%' },
+    { name: 'renaissance', file: './assets/museum/frame_renaissance.webp', inset: '19.67% 15.00% 20.00% 14.88%' },
+  ];
+
+  function pickFrameForMeme(m) {
+    // Deterministic curated frame variety per exhibit (immortal treasures favor Baroque & Rococo!)
+    let hash = 0;
+    for (let i = 0; i < m.id.length; i++) {
+      hash = (hash * 31 + m.id.charCodeAt(i)) >>> 0;
+    }
+    if (m.status === 'immortal') {
+      const pool = [0, 1, 2, 3];
+      return MUSEUM_FRAMES[pool[hash % pool.length]];
+    }
+    return MUSEUM_FRAMES[hash % MUSEUM_FRAMES.length];
+  }
 
   let currentDisplayList = [];
 
@@ -328,6 +330,7 @@
       .map((m) => {
         const displayTitle = state.lang === 'zh' ? m.title : m.title_en || m.title;
         const shortId = m.id.replace(/^MEME-/, '');
+        const frame = pickFrameForMeme(m);
         const frameContent = m.image
           ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />`
           : `<div class="exhibit-typo">
@@ -338,15 +341,13 @@
         const treasureDot = m.status === 'immortal' ? `<span class="plaque-treasure-dot" aria-hidden="true"></span>` : '';
         return `
           <article class="card" data-id="${escapeHtml(m.id)}" tabindex="0" role="button">
-            <div class="exhibit-frame">
-              ${BAROQUE_CORNERS_HTML}
-              <div class="exhibit-mat">
-                <div class="exhibit-aperture">${frameContent}</div>
-              </div>
+            <div class="exhibit-frame" style="--frame-inset: ${frame.inset}">
+              <div class="exhibit-aperture">${frameContent}</div>
+              <img class="exhibit-frame-img" src="${frame.file}" alt="" aria-hidden="true" loading="lazy" />
             </div>
             <div class="exhibit-plaque">
               <h2 class="plaque-title">${treasureDot}${escapeHtml(displayTitle)}</h2>
-              <p class="plaque-subline">${m.origin_year} · ${escapeHtml(m.origin_platform)} · ${escapeHtml(shortId)}</p>
+              <p class="plaque-subline">${m.origin_year} · ${escapeHtml(shortId)}</p>
             </div>
           </article>
         `;
@@ -516,19 +517,16 @@
       )
       .join('');
 
+    const frame = pickFrameForMeme(m);
     drawerBody.innerHTML = `
       <div class="mona-wall-piece">
-        <div class="picture-lamp" aria-hidden="true">
-          <div class="lamp-mount"></div>
-          <div class="lamp-arm"></div>
-          <div class="lamp-hood"></div>
+        <div class="mona-lamp-wrap" aria-hidden="true">
+          <img class="mona-lamp-img" src="./assets/museum/lamp_brass.webp" alt="" />
         </div>
-        <div class="lamp-beam" aria-hidden="true"></div>
-        <div class="mona-frame">
-          ${BAROQUE_CORNERS_HTML}
-          <div class="mona-mat">
-            <div class="mona-aperture">${artworkHtml}</div>
-          </div>
+        <div class="mona-lamp-glow" aria-hidden="true"></div>
+        <div class="mona-frame" style="--frame-inset: ${frame.inset}">
+          <div class="exhibit-aperture">${artworkHtml}</div>
+          <img class="exhibit-frame-img" src="${frame.file}" alt="" aria-hidden="true" />
         </div>
         <div class="mona-stanchion">${t('stanchion_label')}</div>
       </div>
@@ -719,10 +717,13 @@
     applyLanguage();
   });
 
-  $('#theme-toggle').addEventListener('click', () => {
-    state.theme = state.theme === 'light' ? 'dark' : 'light';
-    applyTheme();
-  });
+  const themeToggleBtn = $('#theme-toggle');
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme();
+    });
+  }
 
   $('#brand-home').addEventListener('click', (e) => {
     e.preventDefault();
