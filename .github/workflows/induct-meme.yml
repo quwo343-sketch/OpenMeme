@@ -1,0 +1,61 @@
+name: Auto-Induct Approved Meme Issue
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  induct:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Convert approved Issue into Meme Dossier
+        id: induct
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: node scripts/induct-issue.mjs
+
+      - name: Validate & Rebuild Dataset
+        run: |
+          node scripts/build.mjs --check
+          node scripts/build.mjs
+
+      - name: Commit & Push New Meme
+        run: |
+          git config user.name "OpenMeme Curator Bot"
+          git config user.email "actions@github.com"
+          git add memes/ site/data/ site/assets/memes/ llms.txt site/llms.txt
+          git commit -m "feat(archive): induct ${{ steps.induct.outputs.meme_id }} (${{ steps.induct.outputs.meme_title }})"
+          git push
+
+      - name: Thank Contributor & Close Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const id = "${{ steps.induct.outputs.meme_id }}";
+            const title = "${{ steps.induct.outputs.meme_title }}";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `🎉 感谢投稿！**《${title}》** 已正式归档入馆，文物编号：\`${id}\`。\n\n网站将在约 1 分钟后自动更新展示！`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });

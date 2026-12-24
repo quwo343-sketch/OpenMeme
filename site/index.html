@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenMeme — 人类互联网梗档案馆</title>
+  <meta name="description" content="OpenMeme: The open-source, Git-powered museum and structured archive of all human internet memes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" id="brand-home" aria-label="OpenMeme Home">
+        <span class="brand-seal" aria-hidden="true">梗馆</span>
+        <span class="brand-name">OpenMeme</span>
+      </a>
+
+      <nav class="view-nav" aria-label="Views">
+        <button class="nav-tab is-active" data-view="gallery" data-i18n="nav_gallery">画廊</button>
+        <button class="nav-tab" data-view="timeline" data-i18n="nav_timeline">编年史</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="lang-toggle" title="Switch Language">EN</button>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="submit-btn" id="open-submit" data-i18n="btn_submit">投稿入馆</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <p class="hero-eyebrow" data-i18n="hero_eyebrow">OPEN-SOURCE CULTURAL ARCHIVE · EST. 2026</p>
+      <h1 class="hero-title" data-i18n="hero_title">人类互联网梗档案馆</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">收录人类的一切抽象、谐音、名场面与黑话。用 Git 永久存档，开源共建。</p>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="text"
+            id="search-input"
+            autocomplete="off"
+            placeholder="搜索梗名、谐音、台词、标签或年份…"
+            data-i18n-placeholder="search_placeholder"
+          />
+          <button class="search-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
+          <kbd class="search-kbd">/</kbd>
+        </div>
+        <button class="random-btn" id="random-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+          <span data-i18n="btn_random">随机一梗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Filters">
+      <div class="filter-groups">
+        <div class="filter-group" id="region-filters">
+          <button class="filter-pill is-active" data-region="ALL" data-i18n="filter_all">全部</button>
+          <button class="filter-pill" data-region="CN" data-i18n="filter_cn">华语</button>
+          <button class="filter-pill" data-region="GLOBAL" data-i18n="filter_global">全球</button>
+        </div>
+        <span class="filter-divider" aria-hidden="true"></span>
+        <div class="filter-group" id="category-filters">
+          <button class="filter-pill is-active" data-category="ALL" data-i18n="cat_all">不限类型</button>
+          <button class="filter-pill" data-category="abstract" data-i18n="cat_abstract">抽象</button>
+          <button class="filter-pill" data-category="homophone" data-i18n="cat_homophone">谐音空耳</button>
+          <button class="filter-pill" data-category="video" data-i18n="cat_video">视频名场面</button>
+          <button class="filter-pill" data-category="slang" data-i18n="cat_slang">黑话文学</button>
+          <button class="filter-pill" data-category="image" data-i18n="cat_image">图像表情</button>
+        </div>
+      </div>
+      <div class="archive-meta" id="archive-meta"></div>
+    </section>
+
+    <!-- View 1: Gallery -->
+    <section id="view-gallery" class="view-section is-active">
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title" data-i18n="empty_title">档案馆暂无此条记录</p>
+        <p class="empty-desc" data-i18n="empty_desc">换个关键词试试，或提交 PR 把这条梗供奉进馆。</p>
+      </div>
+    </section>
+
+    <!-- View 2: Timeline -->
+    <section id="view-timeline" class="view-section" hidden>
+      <div class="timeline-wrap" id="timeline-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="mono">OpenMeme</span>
+        <span class="dot">·</span>
+        <span data-i18n="footer_tagline">人类互联网梗开源档案馆 · MIT / CC BY-SA 4.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="./data/memes.json" target="_blank" rel="noopener">memes.json</a>
+        <a href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        <a href="../CONTRIBUTING.md" target="_blank" rel="noopener" data-i18n="footer_contribute">投稿规范</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Artifact Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-topbar">
+      <span class="mono drawer-id" id="drawer-id"></span>
+      <button class="icon-btn" id="drawer-close" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Submit Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title" data-i18n="modal_title">向档案馆投稿一条新梗</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-content">
+        <p class="modal-intro" data-i18n="modal_intro">OpenMeme 是一个由 Git 驱动的开源公共档案。抽象、谐音、影视名场面、表情包与黑话来者不拒：</p>
+        <div class="modal-steps">
+          <div class="modal-step">
+            <span class="mono step-num">01</span>
+            <div>
+              <strong data-i18n="step1_title">普通网友（无需懂代码）</strong>
+              <p data-i18n="step1_desc">在 GitHub 仓库的 Issues 中点击 “Submit a Meme”，按表单填写梗名、年份、出处与原片链接即可。</p>
+            </div>
+          </div>
+          <div class="modal-step">
+            <span class="mono step-num">02</span>
+            <div>
+              <strong data-i18n="step2_title">开发者（直接提 PR）</strong>
+              <p data-i18n="step2_desc">在 memes/cn/ 或 memes/global/ 下新增 Markdown 档案，运行 node scripts/build.mjs --check 校验通过后提交 PR。</p>
+            </div>
+          </div>
+          <div class="modal-step">
+            <span class="mono step-num">03</span>
+            <div>
+              <strong data-i18n="step3_title">入馆红线</strong>
+              <p data-i18n="step3_desc">收录人类一切公共文化梗与幽默演变；谢绝网暴素人、泄露隐私或恶意人身攻击内容。</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-cta-row">
+          <a class="modal-primary-btn" id="github-submit-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_cta_issue">前往 GitHub 表单投稿（支持拖图）↗</a>
+          <a class="modal-secondary-btn" id="github-repo-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_cta_repo">访问 GitHub 仓库</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data/memes.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

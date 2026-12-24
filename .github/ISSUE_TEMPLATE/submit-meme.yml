@@ -1,0 +1,101 @@
+name: Submit a Meme / 投稿一条新梗
+description: Nominate an iconic internet meme, pun, slang, or viral clip to be archived in OpenMeme.
+title: "[Meme] "
+labels: ["meme-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢向 OpenMeme 人类互联网梗档案馆投稿！抽象、谐音、名场面、表情包、黑话来者不拒。
+        馆长审核打上 `approved` 标签后，机器人会自动把你的投稿归档上展！
+  - type: input
+    id: title
+    attributes:
+      label: 梗名 / Meme Title
+      placeholder: 例如：华强买瓜
+    validations:
+      required: true
+  - type: input
+    id: title_en
+    attributes:
+      label: 英文名 / English Title
+      placeholder: e.g. Huaqiang Buys a Watermelon
+    validations:
+      required: false
+  - type: input
+    id: aliases
+    attributes:
+      label: 别名或常用叫法 / Aliases (逗号分隔，可选)
+      placeholder: 例如：这瓜保熟吗, 你劈我瓜是吧
+    validations:
+      required: false
+  - type: dropdown
+    id: region
+    attributes:
+      label: 归属地区 / Region
+      options:
+        - CN
+        - GLOBAL
+    validations:
+      required: true
+  - type: input
+    id: origin_year
+    attributes:
+      label: 起源年份 / Origin Year
+      placeholder: "2024"
+    validations:
+      required: true
+  - type: input
+    id: origin_platform
+    attributes:
+      label: 发源平台 / Origin Platform
+      placeholder: 例如：Bilibili / 抖音 / 贴吧 / YouTube / TikTok
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 梗类型 / Category
+      options:
+        - abstract
+        - homophone
+        - video
+        - slang
+        - image
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 释义 / Overview
+      placeholder: 用自然生动的话解释这个梗是什么意思、用在什么场景。
+    validations:
+      required: true
+  - type: textarea
+    id: origin_story
+    attributes:
+      label: 起源考据 / Origin Story
+      placeholder: 它最早是怎么火起来的？
+    validations:
+      required: true
+  - type: textarea
+    id: quotes
+    attributes:
+      label: 经典台词 / Iconic Quotes (每行一句，可选)
+      placeholder: “你这瓜保熟吗？”
+    validations:
+      required: false
+  - type: textarea
+    id: image
+    attributes:
+      label: 贴合梗图 / Meme Image (可直接把图片拖进此框上传，可选)
+      placeholder: 直接把电脑/手机里的梗图拖进来即可，没有可留空。
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: 原片或出处链接 / Primary Source URLs (可选)
+      placeholder: 贴上 B站 / YouTube / 维基百科 / KnowYourMeme 链接
+    validations:
+      required: false

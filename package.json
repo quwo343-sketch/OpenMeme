@@ -1,0 +1,11 @@
+{
+  "name": "openmeme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Open Archive of Human Memes — 人类互联网梗开源档案馆",
+  "scripts": {
+    "validate": "node scripts/build.mjs --check",
+    "build": "node scripts/build.mjs"
+  },
+  "license": "MIT"
+}
