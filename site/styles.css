@@ -1,39 +1,49 @@
 :root {
-  --bg: #FAF8F4;
-  --surface: #FFFFFF;
-  --surface-subtle: #F3EFE7;
-  --border: #E7E1D6;
-  --border-strong: #C9C0B1;
-  --ink: #171614;
-  --ink-secondary: #58534A;
-  --ink-muted: #8E877B;
-  --accent: #B83B2A;
-  --accent-soft: rgba(184, 59, 42, 0.08);
-  --shadow-card: 0 12px 32px rgba(23, 22, 20, 0.055);
-  --shadow-drawer: -12px 0 40px rgba(23, 22, 20, 0.12);
-  --topbar-bg: rgba(250, 248, 244, 0.84);
+  --bg: #ECE8E0;
+  --surface: #F7F5F0;
+  --surface-subtle: #E2DDD3;
+  --border: #D6CFC2;
+  --border-strong: #B5AC9D;
+  --ink: #181715;
+  --ink-secondary: #524D45;
+  --ink-muted: #7F786D;
+  --accent: #A93526;
+  --accent-soft: rgba(169, 53, 38, 0.08);
+  --frame-wood-1: #3F2E21;
+  --frame-wood-2: #241911;
+  --frame-wood-3: #170F0A;
+  --frame-gold: #B9975B;
+  --frame-mat: #F4F0E6;
+  --wall-shadow: 0 22px 34px -14px rgba(20, 15, 10, 0.34), 0 8px 16px -6px rgba(20, 15, 10, 0.2);
+  --plaque-shadow: 0 2px 6px rgba(20, 15, 10, 0.09), 0 1px 2px rgba(20, 15, 10, 0.06);
+  --topbar-bg: rgba(236, 232, 224, 0.88);
   --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }
 
 [data-theme="dark"] {
-  --bg: #111110;
-  --surface: #181715;
-  --surface-subtle: #201E1B;
-  --border: #2B2823;
-  --border-strong: #464138;
+  --bg: #151412;
+  --surface: #1E1C19;
+  --surface-subtle: #26231F;
+  --border: #302C26;
+  --border-strong: #4D473D;
   --ink: #F2EEE6;
-  --ink-secondary: #ABA498;
-  --ink-muted: #787166;
-  --accent: #D9533F;
-  --accent-soft: rgba(217, 83, 63, 0.14);
-  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.35);
-  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.55);
-  --topbar-bg: rgba(17, 17, 16, 0.84);
+  --ink-secondary: #B2ABA0;
+  --ink-muted: #7E776C;
+  --accent: #D6523E;
+  --accent-soft: rgba(214, 82, 62, 0.14);
+  --frame-wood-1: #4A3626;
+  --frame-wood-2: #2A1D14;
+  --frame-wood-3: #140D08;
+  --frame-gold: #C7A566;
+  --frame-mat: #ECE6D9;
+  --wall-shadow: 0 26px 46px -12px rgba(0, 0, 0, 0.72), 0 10px 20px -6px rgba(0, 0, 0, 0.52);
+  --plaque-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  --topbar-bg: rgba(21, 20, 18, 0.88);
 }
 
 *, *::before, *::after {
@@ -51,12 +61,17 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
+  background-image: radial-gradient(ellipse 80% 420px at 50% 0%, rgba(255, 250, 238, 0.45), transparent 70%);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(ellipse 80% 420px at 50% 0%, rgba(255, 236, 198, 0.06), transparent 72%);
 }
 
 a {
@@ -400,72 +415,104 @@ button {
   color: var(--ink-muted);
 }
 
-/* Gallery Grid — Museum Exhibit Wall */
+/* Gallery Wall — Authentic Museum Hanging Grid */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
-  padding-bottom: 72px;
+  gap: 48px 36px;
+  padding: 20px 0 88px;
+  align-items: start;
 }
 
+/* Each exhibit hangs directly on the plaster wall (NO white SaaS card wrapper) */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  align-items: stretch;
   cursor: pointer;
-  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  outline: none;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-card);
+/* Subtle overhead gallery track light beam on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 8%;
+  right: 8%;
+  height: 70%;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 248, 225, 0.42), transparent 75%);
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+  z-index: 0;
 }
 
-/* Passe-partout gallery frame for every exhibit */
+[data-theme="dark"] .card::before {
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 238, 196, 0.14), transparent 75%);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Strictly uniform 4:3 sculpted museum walnut + muted-gold picture frame */
 .exhibit-frame {
   position: relative;
+  z-index: 1;
   width: 100%;
-  aspect-ratio: 3 / 2;
-  padding: 14px;
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(145deg, var(--frame-wood-1) 0%, var(--frame-wood-2) 52%, var(--frame-wood-3) 100%);
+  border-radius: 2px;
+  box-shadow:
+    var(--wall-shadow),
+    inset 1px 1px 0 rgba(255, 236, 206, 0.2),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.65);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
+.card:hover .exhibit-frame {
+  transform: translateY(-4px);
+}
+
+/* Antique gold inner fillet + recessed archival linen passe-partout mat (absolute so images NEVER stretch frame height!) */
 .exhibit-mat {
-  position: relative;
+  position: absolute;
+  inset: 11px;
+  padding: 13px;
+  background: var(--frame-mat);
+  border: 2px solid var(--frame-gold);
+  box-shadow:
+    inset 0 2px 7px rgba(24, 18, 12, 0.24),
+    0 0 0 1px rgba(0, 0, 0, 0.45);
+  display: flex;
+}
+
+/* Fixed recessed inner artwork opening (100% uniform height & alignment) */
+.exhibit-aperture {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 2px 10px rgba(23, 22, 20, 0.05);
+  background: #FAF8F3;
+  box-shadow: inset 0 1px 4px rgba(20, 15, 10, 0.22);
+  position: relative;
 }
 
-.exhibit-mat img {
+.exhibit-aperture img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  object-position: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card:hover .exhibit-mat img {
-  transform: scale(1.04);
+.card:hover .exhibit-aperture img {
+  transform: scale(1.03);
 }
 
-[data-theme="dark"] .exhibit-mat img {
-  filter: brightness(0.92) contrast(1.03);
-}
-
-/* Conceptual typography artwork frame for text-only exhibits */
+/* Framed archival print for text/slang exhibits (same exact dimensions & frame) */
 .exhibit-typo {
   width: 100%;
   height: 100%;
@@ -475,28 +522,28 @@ button {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(160deg, var(--bg) 0%, var(--surface) 100%);
+  background: linear-gradient(160deg, #FBF9F4 0%, #F1ECE1 100%);
+  color: #1A1815;
   position: relative;
 }
 
-.exhibit-typo-mark {
+.exhibit-typo-year {
   position: absolute;
   top: 10px;
   left: 12px;
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.12em;
-  color: var(--ink-muted);
-  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #8A8275;
 }
 
 .exhibit-typo-quote {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.5;
-  color: var(--ink);
+  line-height: 1.55;
+  color: #1A1815;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -509,120 +556,95 @@ button {
   right: 11px;
   width: 18px;
   height: 18px;
-  border: 1px solid var(--accent);
-  border-radius: 3px;
-  color: var(--accent);
+  border: 1px solid #A93526;
+  border-radius: 2px;
+  color: #A93526;
   font-family: var(--font-serif);
   font-size: 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
-/* Archival museum placard beneath the frame */
-.card-inner {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 18px 20px 16px;
+/* Authentic Louvre / Met flush-mounted wall plaque (Cartel) independently below frame */
+.exhibit-plaque {
+  position: relative;
+  z-index: 1;
+  margin-top: 16px;
+  width: 88%;
+  align-self: flex-start;
+  padding: 13px 15px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--frame-gold);
+  border-radius: 2px;
+  box-shadow: var(--plaque-shadow);
+  text-align: left;
+  transition: border-color 0.2s ease;
 }
 
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
+.card:hover .exhibit-plaque {
+  border-color: var(--border-strong);
+  border-left-color: var(--accent);
+}
+
+.plaque-origin {
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plaque-title {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plaque-title .plaque-year {
   font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+
+.plaque-medium {
+  margin: 0 0 7px;
   font-size: 11.5px;
   color: var(--ink-muted);
-}
-
-.card-region {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.card-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--border-strong);
-}
-
-.card-dot.is-immortal {
-  background: var(--accent);
-}
-
-.card-title {
-  margin: 0 0 4px;
-  font-family: var(--font-serif);
-  font-size: 19.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
-}
-
-.card-sub {
-  margin: 0 0 12px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.card-summary {
-  margin: 0 0 20px;
-  font-size: 13.8px;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card-footer {
+.plaque-credit {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 13px;
-  border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
   color: var(--ink-muted);
 }
 
-.card-platform {
-  max-width: 58%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.abstract-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-.abstract-pip {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--border);
-}
-
-.abstract-pip.is-on {
-  background: var(--ink);
-}
-
-.abstract-pip.is-max {
-  background: var(--accent);
+.plaque-treasure {
+  color: var(--accent);
+  font-weight: 500;
 }
 
 /* Empty state */
@@ -753,284 +775,348 @@ button {
   flex-shrink: 0;
 }
 
-/* Detail Drawer */
-.drawer-backdrop {
+/* Mona Lisa Spotlight Exhibition Room */
+.mona-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(17, 16, 14, 0.36);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 11, 10, 0.92);
 }
 
-.drawer {
+.mona-room {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 70;
-  width: min(600px, 100vw);
-  background: var(--bg);
-  border-left: 1px solid var(--border);
-  box-shadow: var(--shadow-drawer);
   display: flex;
   flex-direction: column;
-  animation: drawerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #161513;
+  color: #F2EEE6;
+  animation: monaIn 0.25s ease;
 }
 
-@keyframes drawerIn {
-  from { transform: translateX(28px); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+@keyframes monaIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.drawer-topbar {
+.mona-spotlight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 48% 58% at 33% 14%, rgba(255, 244, 214, 0.16), transparent 68%),
+    radial-gradient(ellipse 75% 45% at 50% 100%, rgba(0, 0, 0, 0.55), transparent 70%);
+  pointer-events: none;
+}
+
+.mona-topbar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 24px;
-  border-bottom: 1px solid var(--border);
+  padding: 18px 32px;
+  border-bottom: 1px solid rgba(255, 248, 232, 0.08);
 }
 
-.drawer-nav-controls {
+.mona-counter {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #9E9689;
+}
+
+.mona-topbar-right {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
-.drawer-id {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  letter-spacing: 0.04em;
+.mona-ctrl {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 248, 232, 0.16);
+  color: #EAE4D9;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
 }
 
-.drawer-body {
+.mona-ctrl:hover {
+  border-color: #C7A566;
+  color: #FFFFFF;
+  background: rgba(255, 248, 232, 0.08);
+}
+
+.mona-stage {
+  position: relative;
+  z-index: 2;
   flex: 1;
   overflow-y: auto;
-  padding: 30px 32px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 40px 52px;
 }
 
-.dossier-head {
+/* Grand Mona Lisa Masterpiece Hanging Wall */
+.mona-wall-piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mona-frame {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(145deg, #4B3626 0%, #271B12 50%, #140D08 100%);
+  border-radius: 2px;
+  box-shadow:
+    0 34px 68px rgba(0, 0, 0, 0.72),
+    0 12px 24px rgba(0, 0, 0, 0.5),
+    inset 1px 1px 0 rgba(255, 236, 200, 0.22),
+    inset -3px -3px 6px rgba(0, 0, 0, 0.75);
+}
+
+.mona-mat {
+  position: absolute;
+  inset: 18px;
+  padding: 20px;
+  background: #F4F0E6;
+  border: 2.5px solid #C5A261;
+  box-shadow:
+    inset 0 3px 10px rgba(20, 15, 10, 0.28),
+    0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.mona-aperture {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FAF8F3;
+  box-shadow: inset 0 2px 6px rgba(20, 15, 10, 0.28);
+}
+
+.mona-aperture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mona-aperture .exhibit-typo {
+  padding: 32px 34px;
+}
+
+.mona-aperture .exhibit-typo-quote {
+  font-size: 24px;
+  -webkit-line-clamp: 4;
+}
+
+/* Subtle velvet museum stanchion line beneath the Mona Lisa frame */
+.mona-stanchion {
+  margin-top: 28px;
+  width: min(440px, 80%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(205, 175, 118, 0.55);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mona-stanchion::before,
+.mona-stanchion::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 162, 97, 0.45), transparent);
+}
+
+/* Authentic Illuminated Museum Wall Plaque (Cartel) beside the painting */
+.mona-plaque-panel {
+  background: #F5F2EB;
+  color: #181715;
+  border: 1px solid #D8D1C4;
+  border-left: 3px solid #B9975B;
+  border-radius: 2px;
+  padding: 28px 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  max-height: 76vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.mona-plaque-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
-.dossier-title {
-  margin: 0 0 6px;
+.mona-plaque-creator {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #5C564D;
+  text-transform: uppercase;
+}
+
+.mona-plaque-title {
+  margin: 0 0 4px;
   font-family: var(--font-serif);
-  font-size: 29px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.25;
+  color: #161513;
 }
 
-.dossier-en {
+.mona-plaque-en {
   margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
   font-size: 14px;
-  color: var(--ink-secondary);
+  color: #5C564D;
 }
 
-.dossier-aliases {
+.mona-plaque-specs {
   margin: 0;
-  font-size: 12.5px;
-  color: var(--ink-muted);
+  font-size: 12px;
+  color: #7A7368;
 }
 
 .dossier-stamp {
   flex-shrink: 0;
-  padding: 6px 10px;
-  border: 1.5px solid var(--accent);
-  border-radius: 4px;
-  color: var(--accent);
+  padding: 5px 9px;
+  border: 1.5px solid #A93526;
+  border-radius: 2px;
+  color: #A93526;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transform: rotate(-4deg);
 }
 
-.dossier-figure {
-  margin: 0 0 24px;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-}
-
-.dossier-figure img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.dossier-figure-cap {
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-
-.dossier-typo-frame {
-  margin: 0 0 24px;
-  padding: 28px 26px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  text-align: center;
-}
-
-.dossier-typo-frame p {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--ink);
-}
-
-.audio-guide-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 500;
-  transition: all 0.18s ease;
-}
-
-.audio-guide-btn:hover {
-  background: var(--accent);
-  color: #fff;
-}
-
-.audio-guide-btn.is-playing {
-  background: var(--accent);
-  color: #fff;
-}
-
-.dossier-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 26px;
-}
-
-.meta-cell {
-  background: var(--surface);
-  padding: 12px 14px;
-}
-
-.meta-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--ink-muted);
-  margin-bottom: 4px;
-  text-transform: uppercase;
-}
-
-.meta-val {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink);
+.mona-divider {
+  height: 1px;
+  background: #DDD6C9;
+  margin: 18px 0;
 }
 
 .dossier-section {
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .dossier-section-title {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #847C70;
   text-transform: uppercase;
 }
 
 .dossier-text {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #24221F;
 }
 
 .dossier-quote {
-  margin: 0 0 10px;
-  padding: 12px 16px;
-  border-left: 2.5px solid var(--accent);
-  background: var(--surface);
-  border-radius: 0 8px 8px 0;
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border-left: 2px solid #A93526;
+  background: #ECE7DC;
   font-family: var(--font-serif);
-  font-size: 15px;
-  color: var(--ink);
+  font-size: 14.5px;
+  color: #181715;
 }
 
 .source-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .source-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  font-size: 13.5px;
+  padding: 9px 12px;
+  background: #ECE7DC;
+  border: 1px solid #DDD6C9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #181715;
   transition: border-color 0.18s ease;
 }
 
 .source-link:hover {
-  border-color: var(--ink);
+  border-color: #181715;
 }
 
 .source-platform {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-muted);
+  font-size: 11px;
+  color: #7A7368;
+}
+
+.mona-credit-line {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #DDD6C9;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #7A7368;
+  line-height: 1.6;
 }
 
 .dossier-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 20px;
-  margin-top: 12px;
-  border-top: 1px solid var(--border);
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .action-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 12.5px;
-  color: var(--ink-secondary);
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid #C9C0B1;
+  background: transparent;
+  font-size: 12px;
+  color: #4F4A42;
   transition: all 0.18s ease;
 }
 
 .action-btn:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+  color: #181715;
+  border-color: #181715;
+}
+
+@media (max-width: 920px) {
+  .mona-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px 20px 44px;
+    align-items: start;
+  }
+  .mona-plaque-panel {
+    max-height: none;
+  }
 }
 
 /* Modal */

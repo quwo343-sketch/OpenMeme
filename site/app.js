@@ -13,12 +13,12 @@
       filter_all: '全部',
       filter_cn: '华语',
       filter_global: '全球',
-      cat_all: '全馆总览',
-      cat_abstract: '一号厅 · 抽象',
-      cat_homophone: '二号厅 · 谐音',
-      cat_video: '三号厅 · 影像',
-      cat_slang: '四号厅 · 黑话',
-      cat_image: '五号厅 · 图像',
+      cat_all: '不限类型',
+      cat_abstract: '抽象',
+      cat_homophone: '谐音',
+      cat_video: '影像',
+      cat_slang: '黑话',
+      cat_image: '图像',
       empty_title: '档案馆暂无此条记录',
       empty_desc: '换个关键词试试，或提交 PR 把这条梗供奉进馆。',
       footer_tagline: '永久开放 · 全球投稿 · 爱与和平 · 永不盈利 · 全球人民大团圆',
@@ -72,37 +72,29 @@
       f_err_required: '请至少填写「梗名」和「释义」。',
       f_err_unconfigured: '免登录中转服务尚未部署，请暂时点击下方 GitHub 链接投稿。',
       f_ok_msg: '🎉 投稿已成功送达档案馆！馆长审核通过后将自动展示在首页。',
-      meta_year: '出土年代',
-      meta_platform: '出土地',
-      meta_category: '所属展厅',
+      meta_year: '年代',
+      meta_platform: '出处',
+      meta_category: '介质',
       meta_abstract: '抽象当量',
-      sec_overview: '01 / 释义',
-      sec_origin: '02 / 文物考据',
-      sec_quotes: '03 / 铭文与名场面',
-      sec_sources: '04 / 原始出处档案',
-      btn_audio_play: '🎧 听馆长语音导览',
-      btn_audio_stop: '⏹ 停止导览',
-      btn_audio_unsupported: '当前浏览器不支持语音导览',
-      btn_copy_cite: '复制馆藏铭牌',
-      btn_copy_json: '复制 JSON 数据',
+      sec_overview: '释义',
+      sec_origin: '文物考据',
+      sec_quotes: '馆藏铭文',
+      sec_sources: '原始出处',
+      plaque_collection: 'OpenMeme 永久公藏',
+      stanchion_label: 'PERMANENT COLLECTION · 请静赏展品',
+      btn_copy_cite: '复制展品铭牌',
+      btn_copy_json: '复制 JSON',
       toast_copied: '已复制到剪贴板',
       abstract_label: '抽象当量',
       count_fmt: (n, minY, maxY) => `共 ${n} 件展品 · ${minY}–${maxY}`,
       cat_map: {
-        abstract: '一号厅 · 抽象',
-        homophone: '二号厅 · 谐音',
-        video: '三号厅 · 影像',
-        slang: '四号厅 · 黑话',
-        image: '五号厅 · 图像',
+        abstract: '抽象艺术',
+        homophone: '谐音空耳',
+        video: '数字影像',
+        slang: '网络文献',
+        image: '平面图像',
       },
-      hall_short: {
-        abstract: 'HALL I',
-        homophone: 'HALL II',
-        video: 'HALL III',
-        slang: 'HALL IV',
-        image: 'HALL V',
-      },
-      status_map: { immortal: '镇馆之宝', classic: '经典馆藏', trending: '当代新藏', dead: '时代化石' },
+      status_map: { immortal: '镇馆之宝', classic: '永久馆藏', trending: '当代新藏', dead: '时代化石' },
     },
     en: {
       nav_gallery: 'Halls',
@@ -117,12 +109,12 @@
       filter_all: 'All',
       filter_cn: 'Chinese',
       filter_global: 'Global',
-      cat_all: 'All Halls',
-      cat_abstract: 'Hall I · Absurdism',
-      cat_homophone: 'Hall II · Puns',
-      cat_video: 'Hall III · Film',
-      cat_slang: 'Hall IV · Lexicon',
-      cat_image: 'Hall V · Visuals',
+      cat_all: 'All',
+      cat_abstract: 'Absurdist',
+      cat_homophone: 'Puns',
+      cat_video: 'Film',
+      cat_slang: 'Lexicon',
+      cat_image: 'Visuals',
       empty_title: 'No matching artifacts found',
       empty_desc: 'Try another query, or open a PR to induct this meme into the archive.',
       footer_tagline: 'Permanently Open · Global Submissions · Love & Peace · Non-Profit · Unity of All People',
@@ -178,33 +170,25 @@
       f_ok_msg: '🎉 Submitted! Once approved by the curator, it will automatically appear in the gallery.',
       meta_year: 'Circa',
       meta_platform: 'Provenance',
-      meta_category: 'Hall',
+      meta_category: 'Medium',
       meta_abstract: 'Absurdity',
-      sec_overview: '01 / Overview',
-      sec_origin: '02 / Curatorial Note',
-      sec_quotes: '03 / Inscriptions & Quotes',
-      sec_sources: '04 / Archival Sources',
-      btn_audio_play: '🎧 Audio Guide',
-      btn_audio_stop: '⏹ Stop Guide',
-      btn_audio_unsupported: 'Audio guide not supported in this browser',
+      sec_overview: 'Overview',
+      sec_origin: 'Curatorial Note',
+      sec_quotes: 'Inscriptions',
+      sec_sources: 'Archival Sources',
+      plaque_collection: 'OpenMeme Permanent Collection',
+      stanchion_label: 'PERMANENT COLLECTION · GALLERY VIEW',
       btn_copy_cite: 'Copy Plaque',
       btn_copy_json: 'Copy JSON',
       toast_copied: 'Copied to clipboard',
       abstract_label: 'Absurdity',
       count_fmt: (n, minY, maxY) => `${n} exhibits · ${minY}–${maxY}`,
       cat_map: {
-        abstract: 'Hall I · Absurdism',
-        homophone: 'Hall II · Puns',
-        video: 'Hall III · Film',
-        slang: 'Hall IV · Lexicon',
-        image: 'Hall V · Visuals',
-      },
-      hall_short: {
-        abstract: 'HALL I',
-        homophone: 'HALL II',
-        video: 'HALL III',
-        slang: 'HALL IV',
-        image: 'HALL V',
+        abstract: 'Absurdist Artifact',
+        homophone: 'Phonetic Pun',
+        video: 'Digital Moving Image',
+        slang: 'Internet Lexicon',
+        image: 'Visual Print',
       },
       status_map: { immortal: 'TREASURE', classic: 'PERMANENT', trending: 'RECENT', dead: 'FOSSIL' },
     },
@@ -326,46 +310,33 @@
     galleryGrid.innerHTML = sorted
       .map((m) => {
         const displayTitle = state.lang === 'zh' ? m.title : m.title_en || m.title;
-        const subLine =
-          state.lang === 'zh'
-            ? m.aliases.length
-              ? m.aliases.slice(0, 3).join(' · ')
-              : m.title_en
-            : m.title;
-        const summary = state.lang === 'zh' ? m.summary_zh : m.summary_en || m.summary_zh;
-        const shortId = m.id.replace(/^MEME-/, 'EXH. ');
-        const hallCode = (t('hall_short') && t('hall_short')[m.category]) || 'HALL';
+        const shortId = m.id.replace(/^MEME-/, '');
+        const catLabel = t('cat_map')[m.category] || m.category;
+        const regionLabel = m.region === 'CN' ? (state.lang === 'zh' ? '华语公藏' : 'Chinese Web') : (state.lang === 'zh' ? '全球公藏' : 'Global Web');
         const frameContent = m.image
           ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />`
           : `<div class="exhibit-typo">
-              <span class="exhibit-typo-mark">${escapeHtml(hallCode)} · ${m.origin_year}</span>
+              <span class="exhibit-typo-year">${m.origin_year}</span>
               <p class="exhibit-typo-quote">${escapeHtml((m.quotes && m.quotes[0]) || displayTitle)}</p>
               <span class="exhibit-typo-seal" aria-hidden="true">藏</span>
             </div>`;
+        const treasureBadge =
+          m.status === 'immortal' ? `<span class="plaque-treasure">${escapeHtml(t('status_map').immortal)}</span>` : '';
         return `
           <article class="card" data-id="${escapeHtml(m.id)}" tabindex="0" role="button">
             <div class="exhibit-frame">
-              <div class="exhibit-mat">${frameContent}</div>
+              <div class="exhibit-mat">
+                <div class="exhibit-aperture">${frameContent}</div>
+              </div>
             </div>
-            <div class="card-inner">
-              <div>
-                <div class="card-top">
-                  <span>${escapeHtml(shortId)}</span>
-                  <span class="card-region">
-                    <span class="card-dot ${m.status === 'immortal' ? 'is-immortal' : ''}"></span>
-                    ${m.origin_year} · ${escapeHtml(hallCode)}
-                  </span>
-                </div>
-                <h2 class="card-title">${escapeHtml(displayTitle)}</h2>
-                <p class="card-sub">${escapeHtml(subLine)}</p>
-                <p class="card-summary">${escapeHtml(summary)}</p>
-              </div>
-              <div class="card-footer">
-                <span class="card-platform">${escapeHtml(m.origin_platform)}</span>
-                <span class="abstract-dots" title="${t('abstract_label')} ${m.abstract_level}/5">
-                  ${renderPips(m.abstract_level)}
-                </span>
-              </div>
+            <div class="exhibit-plaque">
+              <p class="plaque-origin">${escapeHtml(m.origin_platform)}</p>
+              <h2 class="plaque-title">${escapeHtml(displayTitle)}<span class="plaque-year">${m.origin_year}</span></h2>
+              <p class="plaque-medium">${escapeHtml(catLabel)} · ${escapeHtml(regionLabel)}</p>
+              <p class="plaque-credit">
+                <span>ACC. ${escapeHtml(shortId)}</span>
+                ${treasureBadge}
+              </p>
             </div>
           </article>
         `;
@@ -487,17 +458,6 @@
     }
   }
 
-  function stopAudioGuide() {
-    if (window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
-    const btn = $('#audio-guide-btn');
-    if (btn) {
-      btn.classList.remove('is-playing');
-      btn.textContent = t('btn_audio_play');
-    }
-  }
-
   function stepExhibit(delta) {
     const list = currentDisplayList.length ? currentDisplayList : state.items;
     if (!list.length || !state.activeId) return;
@@ -510,29 +470,27 @@
   function openDrawer(id) {
     const m = byId.get(id);
     if (!m) return;
-    stopAudioGuide();
     state.activeId = id;
 
     const list = currentDisplayList.length ? currentDisplayList : state.items;
     const pos = list.findIndex((x) => x.id === id);
     const posStr = pos >= 0 ? ` · ${pos + 1} / ${list.length}` : '';
-    drawerId.textContent = `${m.id}${posStr}`;
+    drawerId.textContent = `OPENMEME MUSEUM · ${m.id}${posStr}`;
 
     const title = state.lang === 'zh' ? m.title : m.title_en || m.title;
     const secondaryTitle = state.lang === 'zh' ? m.title_en : m.title;
     const overviewText = state.lang === 'zh' ? m.summary_zh : m.summary_en || m.summary_zh;
     const statusLabel = t('status_map')[m.status] || m.status;
     const catLabel = t('cat_map')[m.category] || m.category;
+    const regionLabel = m.region === 'CN' ? (state.lang === 'zh' ? '华语互联网' : 'Chinese Internet') : (state.lang === 'zh' ? '全球互联网' : 'Global Internet');
 
-    const figureHtml = m.image
-      ? `<figure class="dossier-figure">
-           <img src="${escapeHtml(m.image)}" alt="${escapeHtml(title)}" />
-           <figcaption class="dossier-figure-cap">
-             <span>${escapeHtml(m.id)}</span>
-             <span>${escapeHtml(catLabel)} · ${m.origin_year}</span>
-           </figcaption>
-         </figure>`
-      : `<div class="dossier-typo-frame"><p>${escapeHtml((m.quotes && m.quotes[0]) || title)}</p></div>`;
+    const artworkHtml = m.image
+      ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(title)}" />`
+      : `<div class="exhibit-typo">
+           <span class="exhibit-typo-year">${m.origin_year}</span>
+           <p class="exhibit-typo-quote">${escapeHtml((m.quotes && m.quotes[0]) || title)}</p>
+           <span class="exhibit-typo-seal" aria-hidden="true">藏</span>
+         </div>`;
 
     const quotesHtml = (m.quotes || [])
       .map((q) => `<blockquote class="dossier-quote">${escapeHtml(q)}</blockquote>`)
@@ -549,106 +507,78 @@
       .join('');
 
     drawerBody.innerHTML = `
-      <div class="dossier-head">
-        <div>
-          <h2 class="dossier-title" id="drawer-title">${escapeHtml(title)}</h2>
-          <p class="dossier-en">${escapeHtml(secondaryTitle)}</p>
-          ${m.aliases.length ? `<p class="dossier-aliases">${m.aliases.map(escapeHtml).join(' · ')}</p>` : ''}
+      <div class="mona-wall-piece">
+        <div class="mona-frame">
+          <div class="mona-mat">
+            <div class="mona-aperture">${artworkHtml}</div>
+          </div>
         </div>
-        <span class="dossier-stamp">${escapeHtml(statusLabel)}</span>
+        <div class="mona-stanchion">${t('stanchion_label')}</div>
       </div>
 
-      ${figureHtml}
-
-      <div class="dossier-meta-grid">
-        <div class="meta-cell">
-          <span class="meta-label">${t('meta_year')}</span>
-          <span class="meta-val mono">${m.origin_year}</span>
+      <article class="mona-plaque-panel">
+        <div class="mona-plaque-top">
+          <div>
+            <p class="mona-plaque-creator">${escapeHtml(m.origin_platform)} · ${m.origin_year}</p>
+            <h2 class="mona-plaque-title" id="drawer-title">${escapeHtml(title)}</h2>
+            <p class="mona-plaque-en">${escapeHtml(secondaryTitle)}</p>
+            <p class="mona-plaque-specs">${escapeHtml(catLabel)} · ${escapeHtml(regionLabel)}${m.aliases.length ? ' · ' + m.aliases.slice(0, 3).map(escapeHtml).join(' / ') : ''}</p>
+          </div>
+          <span class="dossier-stamp">${escapeHtml(statusLabel)}</span>
         </div>
-        <div class="meta-cell">
-          <span class="meta-label">${t('meta_platform')}</span>
-          <span class="meta-val">${escapeHtml(m.origin_platform)}</span>
+
+        <div class="mona-divider"></div>
+
+        <div class="dossier-section">
+          <h3 class="dossier-section-title">${t('sec_overview')}</h3>
+          <p class="dossier-text">${escapeHtml(overviewText)}</p>
         </div>
-        <div class="meta-cell">
-          <span class="meta-label">${t('meta_category')}</span>
-          <span class="meta-val">${escapeHtml(catLabel)}</span>
+
+        ${
+          m.origin_story
+            ? `<div class="dossier-section">
+                <h3 class="dossier-section-title">${t('sec_origin')}</h3>
+                <p class="dossier-text">${escapeHtml(m.origin_story)}</p>
+              </div>`
+            : ''
+        }
+
+        ${
+          quotesHtml
+            ? `<div class="dossier-section">
+                <h3 class="dossier-section-title">${t('sec_quotes')}</h3>
+                ${quotesHtml}
+              </div>`
+            : ''
+        }
+
+        ${
+          sourcesHtml
+            ? `<div class="dossier-section">
+                <h3 class="dossier-section-title">${t('sec_sources')}</h3>
+                <div class="source-list">${sourcesHtml}</div>
+              </div>`
+            : ''
+        }
+
+        <p class="mona-credit-line">
+          ${t('plaque_collection')} · ${escapeHtml(m.id)}<br />
+          ${t('meta_abstract')}: ${m.abstract_level} / 5
+        </p>
+
+        <div class="dossier-actions">
+          <button class="action-btn" id="copy-cite">${t('btn_copy_cite')}</button>
+          <button class="action-btn" id="copy-json">${t('btn_copy_json')}</button>
         </div>
-        <div class="meta-cell">
-          <span class="meta-label">${t('meta_abstract')}</span>
-          <span class="meta-val mono">${m.abstract_level} / 5</span>
-        </div>
-      </div>
-
-      <div class="dossier-section">
-        <h3 class="dossier-section-title">${t('sec_overview')}</h3>
-        <p class="dossier-text">${escapeHtml(overviewText)}</p>
-      </div>
-
-      ${
-        m.origin_story
-          ? `<div class="dossier-section">
-              <h3 class="dossier-section-title">${t('sec_origin')}</h3>
-              <p class="dossier-text">${escapeHtml(m.origin_story)}</p>
-            </div>`
-          : ''
-      }
-
-      ${
-        quotesHtml
-          ? `<div class="dossier-section">
-              <h3 class="dossier-section-title">${t('sec_quotes')}</h3>
-              ${quotesHtml}
-            </div>`
-          : ''
-      }
-
-      ${
-        sourcesHtml
-          ? `<div class="dossier-section">
-              <h3 class="dossier-section-title">${t('sec_sources')}</h3>
-              <div class="source-list">${sourcesHtml}</div>
-            </div>`
-          : ''
-      }
-
-      <div class="dossier-actions">
-        <button class="audio-guide-btn" id="audio-guide-btn">${t('btn_audio_play')}</button>
-        <button class="action-btn" id="copy-cite">${t('btn_copy_cite')}</button>
-        <button class="action-btn" id="copy-json">${t('btn_copy_json')}</button>
-      </div>
+      </article>
     `;
 
     drawer.hidden = false;
     drawerBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
 
-    $('#audio-guide-btn').addEventListener('click', () => {
-      if (!window.speechSynthesis) {
-        showToast(t('btn_audio_unsupported'));
-        return;
-      }
-      const btn = $('#audio-guide-btn');
-      if (btn.classList.contains('is-playing')) {
-        stopAudioGuide();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const script =
-        state.lang === 'zh'
-          ? `欢迎驻足展品：${m.title}。出土于${m.origin_year}年，${m.origin_platform}。${m.summary_zh} ${m.origin_story || ''}`
-          : `Welcome to exhibit ${m.title_en}, circa ${m.origin_year}. ${m.summary_en || m.summary_zh}`;
-      const utter = new SpeechSynthesisUtterance(script);
-      utter.lang = state.lang === 'zh' ? 'zh-CN' : 'en-US';
-      utter.rate = 0.96;
-      utter.onend = stopAudioGuide;
-      utter.onerror = stopAudioGuide;
-      btn.classList.add('is-playing');
-      btn.textContent = t('btn_audio_stop');
-      window.speechSynthesis.speak(utter);
-    });
-
     $('#copy-cite').addEventListener('click', () => {
-      const cite = `[${m.id}] ${m.title} (${m.origin_year}) — ${m.summary_zh}`;
+      const cite = `[${m.id}] ${m.title} (${m.origin_year}, ${m.origin_platform}) — ${m.summary_zh}`;
       copyText(cite);
     });
 
@@ -658,7 +588,6 @@
   }
 
   function closeDrawer() {
-    stopAudioGuide();
     state.activeId = null;
     drawer.hidden = true;
     drawerBackdrop.hidden = true;

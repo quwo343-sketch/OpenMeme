@@ -70,12 +70,12 @@
         </div>
         <span class="filter-divider" aria-hidden="true"></span>
         <div class="filter-group" id="category-filters">
-          <button class="filter-pill is-active" data-category="ALL" data-i18n="cat_all">全馆总览</button>
-          <button class="filter-pill" data-category="abstract" data-i18n="cat_abstract">一号厅 · 抽象</button>
-          <button class="filter-pill" data-category="homophone" data-i18n="cat_homophone">二号厅 · 谐音</button>
-          <button class="filter-pill" data-category="video" data-i18n="cat_video">三号厅 · 影像</button>
-          <button class="filter-pill" data-category="slang" data-i18n="cat_slang">四号厅 · 黑话</button>
-          <button class="filter-pill" data-category="image" data-i18n="cat_image">五号厅 · 图像</button>
+          <button class="filter-pill is-active" data-category="ALL" data-i18n="cat_all">不限类型</button>
+          <button class="filter-pill" data-category="abstract" data-i18n="cat_abstract">抽象</button>
+          <button class="filter-pill" data-category="homophone" data-i18n="cat_homophone">谐音</button>
+          <button class="filter-pill" data-category="video" data-i18n="cat_video">影像</button>
+          <button class="filter-pill" data-category="slang" data-i18n="cat_slang">黑话</button>
+          <button class="filter-pill" data-category="image" data-i18n="cat_image">图像</button>
         </div>
       </div>
       <div class="archive-meta" id="archive-meta"></div>
@@ -165,19 +165,22 @@
     </div>
   </footer>
 
-  <!-- Artifact Detail Drawer -->
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-    <div class="drawer-topbar">
-      <span class="mono drawer-id" id="drawer-id"></span>
-      <div class="drawer-nav-controls">
-        <button class="icon-btn" id="drawer-prev" title="Previous Exhibit (←)" aria-label="Previous Exhibit">←</button>
-        <button class="icon-btn" id="drawer-next" title="Next Exhibit (→)" aria-label="Next Exhibit">→</button>
-        <button class="icon-btn" id="drawer-close" aria-label="Close">✕</button>
+  <!-- Mona Lisa Spotlight Exhibition Room (Full-screen Exhibit View) -->
+  <div class="mona-backdrop" id="drawer-backdrop" hidden></div>
+  <section class="mona-room" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="mona-spotlight" aria-hidden="true"></div>
+    <header class="mona-topbar">
+      <div class="mona-topbar-left">
+        <span class="mono mona-counter" id="drawer-id"></span>
       </div>
-    </div>
-    <div class="drawer-body" id="drawer-body"></div>
-  </aside>
+      <div class="mona-topbar-right">
+        <button class="mona-ctrl" id="drawer-prev" title="Previous Exhibit (←)" aria-label="Previous Exhibit">←</button>
+        <button class="mona-ctrl" id="drawer-next" title="Next Exhibit (→)" aria-label="Next Exhibit">→</button>
+        <button class="mona-ctrl mona-close" id="drawer-close" aria-label="Close">✕</button>
+      </div>
+    </header>
+    <div class="mona-stage" id="drawer-body"></div>
+  </section>
 
   <!-- Submit Modal -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
