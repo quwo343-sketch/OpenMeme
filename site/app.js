@@ -1,24 +1,24 @@
 (() => {
   const I18N = {
     zh: {
-      nav_gallery: '画廊',
+      nav_gallery: '展厅',
       nav_timeline: '编年史',
       nav_guestbook: '留言墙',
       btn_submit: '投稿入馆',
-      hero_eyebrow: 'OPEN-SOURCE CULTURAL ARCHIVE · EST. 2026',
-      hero_title: '人类互联网梗档案馆',
-      hero_subtitle: '永久开放 · 全球投稿 · 爱与和平 · 永不盈利。收录人类的一切抽象、谐音、名场面与黑话。',
-      search_placeholder: '搜索梗名、谐音、台词、标签或年份…',
-      btn_random: '随机一梗',
+      hero_eyebrow: 'OPEN-SOURCE CULTURAL MUSEUM · EST. 2026',
+      hero_title: '人类互联网梗博物馆',
+      hero_subtitle: '每一个梗都是一件人类文明展品。永久开放 · 全球投稿 · 爱与和平 · 永不盈利。',
+      search_placeholder: '搜索展品名、谐音、台词、展厅或年份…',
+      btn_random: '随机巡展',
       filter_all: '全部',
       filter_cn: '华语',
       filter_global: '全球',
-      cat_all: '不限类型',
-      cat_abstract: '抽象',
-      cat_homophone: '谐音空耳',
-      cat_video: '视频名场面',
-      cat_slang: '黑话文学',
-      cat_image: '图像表情',
+      cat_all: '全馆总览',
+      cat_abstract: '一号厅 · 抽象',
+      cat_homophone: '二号厅 · 谐音',
+      cat_video: '三号厅 · 影像',
+      cat_slang: '四号厅 · 黑话',
+      cat_image: '五号厅 · 图像',
       empty_title: '档案馆暂无此条记录',
       empty_desc: '换个关键词试试，或提交 PR 把这条梗供奉进馆。',
       footer_tagline: '永久开放 · 全球投稿 · 爱与和平 · 永不盈利 · 全球人民大团圆',
@@ -72,47 +72,57 @@
       f_err_required: '请至少填写「梗名」和「释义」。',
       f_err_unconfigured: '免登录中转服务尚未部署，请暂时点击下方 GitHub 链接投稿。',
       f_ok_msg: '🎉 投稿已成功送达档案馆！馆长审核通过后将自动展示在首页。',
-      meta_year: '起源年份',
-      meta_platform: '发源平台',
-      meta_category: '类型',
-      meta_abstract: '抽象指数',
+      meta_year: '出土年代',
+      meta_platform: '出土地',
+      meta_category: '所属展厅',
+      meta_abstract: '抽象当量',
       sec_overview: '01 / 释义',
-      sec_origin: '02 / 起源考据',
-      sec_quotes: '03 / 圣经台词与名场面',
-      sec_sources: '04 / 原片与出处档案',
-      btn_copy_cite: '复制馆藏引用',
+      sec_origin: '02 / 文物考据',
+      sec_quotes: '03 / 铭文与名场面',
+      sec_sources: '04 / 原始出处档案',
+      btn_audio_play: '🎧 听馆长语音导览',
+      btn_audio_stop: '⏹ 停止导览',
+      btn_audio_unsupported: '当前浏览器不支持语音导览',
+      btn_copy_cite: '复制馆藏铭牌',
       btn_copy_json: '复制 JSON 数据',
       toast_copied: '已复制到剪贴板',
-      abstract_label: '抽象度',
-      count_fmt: (n, minY, maxY) => `${n} 件馆藏 · ${minY}–${maxY}`,
+      abstract_label: '抽象当量',
+      count_fmt: (n, minY, maxY) => `共 ${n} 件展品 · ${minY}–${maxY}`,
       cat_map: {
-        abstract: '抽象',
-        homophone: '谐音空耳',
-        video: '视频名场面',
-        slang: '黑话文学',
-        image: '图像表情',
+        abstract: '一号厅 · 抽象',
+        homophone: '二号厅 · 谐音',
+        video: '三号厅 · 影像',
+        slang: '四号厅 · 黑话',
+        image: '五号厅 · 图像',
       },
-      status_map: { immortal: '镇馆殿堂', classic: '经典馆藏', trending: '当代热梗', dead: '历史化石' },
+      hall_short: {
+        abstract: 'HALL I',
+        homophone: 'HALL II',
+        video: 'HALL III',
+        slang: 'HALL IV',
+        image: 'HALL V',
+      },
+      status_map: { immortal: '镇馆之宝', classic: '经典馆藏', trending: '当代新藏', dead: '时代化石' },
     },
     en: {
-      nav_gallery: 'Gallery',
-      nav_timeline: 'Timeline',
+      nav_gallery: 'Halls',
+      nav_timeline: 'Chronology',
       nav_guestbook: 'Guestbook',
-      btn_submit: 'Submit',
-      hero_eyebrow: 'OPEN-SOURCE CULTURAL ARCHIVE · EST. 2026',
-      hero_title: 'The Open Archive of Human Memes',
-      hero_subtitle: 'Permanently open, non-profit, for love, peace & global unity. Archiving all human memes together.',
-      search_placeholder: 'Search titles, puns, quotes, tags, or years…',
-      btn_random: 'Random',
+      btn_submit: 'Donate Exhibit',
+      hero_eyebrow: 'OPEN-SOURCE CULTURAL MUSEUM · EST. 2026',
+      hero_title: 'The Museum of Human Memes',
+      hero_subtitle: 'Every meme is a curated exhibit of human civilization. Permanently open, non-profit, for love & peace.',
+      search_placeholder: 'Search exhibits, puns, quotes, halls, or years…',
+      btn_random: 'Random Exhibit',
       filter_all: 'All',
       filter_cn: 'Chinese',
       filter_global: 'Global',
-      cat_all: 'All Types',
-      cat_abstract: 'Absurdist',
-      cat_homophone: 'Puns',
-      cat_video: 'Video',
-      cat_slang: 'Slang',
-      cat_image: 'Image',
+      cat_all: 'All Halls',
+      cat_abstract: 'Hall I · Absurdism',
+      cat_homophone: 'Hall II · Puns',
+      cat_video: 'Hall III · Film',
+      cat_slang: 'Hall IV · Lexicon',
+      cat_image: 'Hall V · Visuals',
       empty_title: 'No matching artifacts found',
       empty_desc: 'Try another query, or open a PR to induct this meme into the archive.',
       footer_tagline: 'Permanently Open · Global Submissions · Love & Peace · Non-Profit · Unity of All People',
@@ -166,27 +176,37 @@
       f_err_required: 'Please fill in both Meme Title and Overview.',
       f_err_unconfigured: 'Relay endpoint is not configured yet. Please use the GitHub link below.',
       f_ok_msg: '🎉 Submitted! Once approved by the curator, it will automatically appear in the gallery.',
-      meta_year: 'Year',
-      meta_platform: 'Origin',
-      meta_category: 'Type',
+      meta_year: 'Circa',
+      meta_platform: 'Provenance',
+      meta_category: 'Hall',
       meta_abstract: 'Absurdity',
       sec_overview: '01 / Overview',
-      sec_origin: '02 / Cultural Archaeology',
-      sec_quotes: '03 / Iconic Quotes',
-      sec_sources: '04 / Primary Sources',
-      btn_copy_cite: 'Copy Citation',
+      sec_origin: '02 / Curatorial Note',
+      sec_quotes: '03 / Inscriptions & Quotes',
+      sec_sources: '04 / Archival Sources',
+      btn_audio_play: '🎧 Audio Guide',
+      btn_audio_stop: '⏹ Stop Guide',
+      btn_audio_unsupported: 'Audio guide not supported in this browser',
+      btn_copy_cite: 'Copy Plaque',
       btn_copy_json: 'Copy JSON',
       toast_copied: 'Copied to clipboard',
       abstract_label: 'Absurdity',
-      count_fmt: (n, minY, maxY) => `${n} artifacts · ${minY}–${maxY}`,
+      count_fmt: (n, minY, maxY) => `${n} exhibits · ${minY}–${maxY}`,
       cat_map: {
-        abstract: 'Absurdist',
-        homophone: 'Puns',
-        video: 'Video',
-        slang: 'Slang',
-        image: 'Image',
+        abstract: 'Hall I · Absurdism',
+        homophone: 'Hall II · Puns',
+        video: 'Hall III · Film',
+        slang: 'Hall IV · Lexicon',
+        image: 'Hall V · Visuals',
       },
-      status_map: { immortal: 'IMMORTAL', classic: 'CLASSIC', trending: 'TRENDING', dead: 'FOSSIL' },
+      hall_short: {
+        abstract: 'HALL I',
+        homophone: 'HALL II',
+        video: 'HALL III',
+        slang: 'HALL IV',
+        image: 'HALL V',
+      },
+      status_map: { immortal: 'TREASURE', classic: 'PERMANENT', trending: 'RECENT', dead: 'FOSSIL' },
     },
   };
 
@@ -285,20 +305,23 @@
     return html;
   }
 
+  let currentDisplayList = [];
+
   function renderGallery(items) {
     if (items.length === 0) {
+      currentDisplayList = [];
       galleryGrid.innerHTML = '';
       emptyState.hidden = false;
       return;
     }
     emptyState.hidden = true;
 
-    // Showcase illustrated flagship artifacts first in Gallery view while keeping chronological order within groups
     const sorted = [...items].sort((a, b) => {
       const imgDiff = (b.image ? 1 : 0) - (a.image ? 1 : 0);
       if (imgDiff !== 0) return imgDiff;
       return b.origin_year - a.origin_year || a.id.localeCompare(b.id);
     });
+    currentDisplayList = sorted;
 
     galleryGrid.innerHTML = sorted
       .map((m) => {
@@ -310,21 +333,27 @@
               : m.title_en
             : m.title;
         const summary = state.lang === 'zh' ? m.summary_zh : m.summary_en || m.summary_zh;
-        const shortId = m.id.replace(/^MEME-/, 'NO. ');
-        const catLabel = t('cat_map')[m.category] || m.category;
-        const mediaHtml = m.image
-          ? `<div class="card-media"><img src="${escapeHtml(m.image)}" alt="${escapeHtml(displayTitle)}" loading="lazy" /></div>`
-          : '';
+        const shortId = m.id.replace(/^MEME-/, 'EXH. ');
+        const hallCode = (t('hall_short') && t('hall_short')[m.category]) || 'HALL';
+        const frameContent = m.image
+          ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />`
+          : `<div class="exhibit-typo">
+              <span class="exhibit-typo-mark">${escapeHtml(hallCode)} · ${m.origin_year}</span>
+              <p class="exhibit-typo-quote">${escapeHtml((m.quotes && m.quotes[0]) || displayTitle)}</p>
+              <span class="exhibit-typo-seal" aria-hidden="true">藏</span>
+            </div>`;
         return `
           <article class="card" data-id="${escapeHtml(m.id)}" tabindex="0" role="button">
-            ${mediaHtml}
+            <div class="exhibit-frame">
+              <div class="exhibit-mat">${frameContent}</div>
+            </div>
             <div class="card-inner">
               <div>
                 <div class="card-top">
                   <span>${escapeHtml(shortId)}</span>
                   <span class="card-region">
                     <span class="card-dot ${m.status === 'immortal' ? 'is-immortal' : ''}"></span>
-                    ${m.origin_year} · ${escapeHtml(catLabel)}
+                    ${m.origin_year} · ${escapeHtml(hallCode)}
                   </span>
                 </div>
                 <h2 class="card-title">${escapeHtml(displayTitle)}</h2>
@@ -458,12 +487,37 @@
     }
   }
 
+  function stopAudioGuide() {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    const btn = $('#audio-guide-btn');
+    if (btn) {
+      btn.classList.remove('is-playing');
+      btn.textContent = t('btn_audio_play');
+    }
+  }
+
+  function stepExhibit(delta) {
+    const list = currentDisplayList.length ? currentDisplayList : state.items;
+    if (!list.length || !state.activeId) return;
+    const idx = list.findIndex((x) => x.id === state.activeId);
+    if (idx === -1) return;
+    const next = list[(idx + delta + list.length) % list.length];
+    openDrawer(next.id);
+  }
+
   function openDrawer(id) {
     const m = byId.get(id);
     if (!m) return;
+    stopAudioGuide();
     state.activeId = id;
 
-    drawerId.textContent = m.id;
+    const list = currentDisplayList.length ? currentDisplayList : state.items;
+    const pos = list.findIndex((x) => x.id === id);
+    const posStr = pos >= 0 ? ` · ${pos + 1} / ${list.length}` : '';
+    drawerId.textContent = `${m.id}${posStr}`;
+
     const title = state.lang === 'zh' ? m.title : m.title_en || m.title;
     const secondaryTitle = state.lang === 'zh' ? m.title_en : m.title;
     const overviewText = state.lang === 'zh' ? m.summary_zh : m.summary_en || m.summary_zh;
@@ -471,8 +525,14 @@
     const catLabel = t('cat_map')[m.category] || m.category;
 
     const figureHtml = m.image
-      ? `<figure class="dossier-figure"><img src="${escapeHtml(m.image)}" alt="${escapeHtml(title)}" /></figure>`
-      : '';
+      ? `<figure class="dossier-figure">
+           <img src="${escapeHtml(m.image)}" alt="${escapeHtml(title)}" />
+           <figcaption class="dossier-figure-cap">
+             <span>${escapeHtml(m.id)}</span>
+             <span>${escapeHtml(catLabel)} · ${m.origin_year}</span>
+           </figcaption>
+         </figure>`
+      : `<div class="dossier-typo-frame"><p>${escapeHtml((m.quotes && m.quotes[0]) || title)}</p></div>`;
 
     const quotesHtml = (m.quotes || [])
       .map((q) => `<blockquote class="dossier-quote">${escapeHtml(q)}</blockquote>`)
@@ -511,7 +571,7 @@
         </div>
         <div class="meta-cell">
           <span class="meta-label">${t('meta_category')}</span>
-          <span class="meta-val">${escapeHtml(catLabel)} · ${escapeHtml(m.region)}</span>
+          <span class="meta-val">${escapeHtml(catLabel)}</span>
         </div>
         <div class="meta-cell">
           <span class="meta-label">${t('meta_abstract')}</span>
@@ -552,6 +612,7 @@
       }
 
       <div class="dossier-actions">
+        <button class="audio-guide-btn" id="audio-guide-btn">${t('btn_audio_play')}</button>
         <button class="action-btn" id="copy-cite">${t('btn_copy_cite')}</button>
         <button class="action-btn" id="copy-json">${t('btn_copy_json')}</button>
       </div>
@@ -560,6 +621,31 @@
     drawer.hidden = false;
     drawerBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
+
+    $('#audio-guide-btn').addEventListener('click', () => {
+      if (!window.speechSynthesis) {
+        showToast(t('btn_audio_unsupported'));
+        return;
+      }
+      const btn = $('#audio-guide-btn');
+      if (btn.classList.contains('is-playing')) {
+        stopAudioGuide();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const script =
+        state.lang === 'zh'
+          ? `欢迎驻足展品：${m.title}。出土于${m.origin_year}年，${m.origin_platform}。${m.summary_zh} ${m.origin_story || ''}`
+          : `Welcome to exhibit ${m.title_en}, circa ${m.origin_year}. ${m.summary_en || m.summary_zh}`;
+      const utter = new SpeechSynthesisUtterance(script);
+      utter.lang = state.lang === 'zh' ? 'zh-CN' : 'en-US';
+      utter.rate = 0.96;
+      utter.onend = stopAudioGuide;
+      utter.onerror = stopAudioGuide;
+      btn.classList.add('is-playing');
+      btn.textContent = t('btn_audio_stop');
+      window.speechSynthesis.speak(utter);
+    });
 
     $('#copy-cite').addEventListener('click', () => {
       const cite = `[${m.id}] ${m.title} (${m.origin_year}) — ${m.summary_zh}`;
@@ -572,6 +658,7 @@
   }
 
   function closeDrawer() {
+    stopAudioGuide();
     state.activeId = null;
     drawer.hidden = true;
     drawerBackdrop.hidden = true;
@@ -675,6 +762,8 @@
     if (item) openDrawer(item.getAttribute('data-id'));
   });
 
+  $('#drawer-prev').addEventListener('click', () => stepExhibit(-1));
+  $('#drawer-next').addEventListener('click', () => stepExhibit(1));
   $('#drawer-close').addEventListener('click', closeDrawer);
   drawerBackdrop.addEventListener('click', closeDrawer);
 
@@ -715,6 +804,12 @@
     if (e.key === 'Escape') {
       if (!modalBackdrop.hidden) modalBackdrop.hidden = true;
       else if (!drawer.hidden) closeDrawer();
+    } else if (!drawer.hidden && e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepExhibit(-1);
+    } else if (!drawer.hidden && e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepExhibit(1);
     } else if (e.key === '/' && document.activeElement !== searchInput && drawer.hidden && modalBackdrop.hidden) {
       e.preventDefault();
       searchInput.focus();

@@ -400,11 +400,11 @@ button {
   color: var(--ink-muted);
 }
 
-/* Gallery Grid */
+/* Gallery Grid — Museum Exhibit Wall */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 28px 24px;
   padding-bottom: 72px;
 }
 
@@ -417,46 +417,116 @@ button {
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-card);
 }
 
-.card-media {
+/* Passe-partout gallery frame for every exhibit */
+.exhibit-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 2;
-  overflow: hidden;
+  padding: 14px;
   background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.card-media img {
+.exhibit-mat {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 2px 10px rgba(23, 22, 20, 0.05);
+}
+
+.exhibit-mat img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card:hover .card-media img {
-  transform: scale(1.035);
+.card:hover .exhibit-mat img {
+  transform: scale(1.04);
 }
 
-[data-theme="dark"] .card-media img {
+[data-theme="dark"] .exhibit-mat img {
   filter: brightness(0.92) contrast(1.03);
 }
 
+/* Conceptual typography artwork frame for text-only exhibits */
+.exhibit-typo {
+  width: 100%;
+  height: 100%;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(160deg, var(--bg) 0%, var(--surface) 100%);
+  position: relative;
+}
+
+.exhibit-typo-mark {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.exhibit-typo-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.exhibit-typo-seal {
+  position: absolute;
+  bottom: 9px;
+  right: 11px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+}
+
+/* Archival museum placard beneath the frame */
 .card-inner {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 22px 22px 18px;
+  padding: 18px 20px 16px;
 }
 
 .card-top {
@@ -716,8 +786,14 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 28px;
+  padding: 14px 24px;
   border-bottom: 1px solid var(--border);
+}
+
+.drawer-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .drawer-id {
@@ -776,8 +852,8 @@ button {
 
 .dossier-figure {
   margin: 0 0 24px;
+  padding: 16px;
   border-radius: 12px;
-  overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
 }
@@ -787,6 +863,60 @@ button {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.dossier-figure-cap {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.dossier-typo-frame {
+  margin: 0 0 24px;
+  padding: 28px 26px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: center;
+}
+
+.dossier-typo-frame p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.audio-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.audio-guide-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.audio-guide-btn.is-playing {
+  background: var(--accent);
+  color: #fff;
 }
 
 .dossier-meta-grid {
