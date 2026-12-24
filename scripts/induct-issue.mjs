@@ -120,6 +120,9 @@ async function main() {
   const id = nextId(region, year);
   const imgUrl = extractImageUrl(pickField(sections, ['贴合梗图', 'Meme Image']));
   const localImg = await downloadImage(imgUrl, id);
+  const frameRaw = pickField(sections, ['装裱画框', '画框', 'Frame']).split(/\s+/)[0].toLowerCase();
+  const validFrames = new Set(['louis16', 'baroque', 'rococo', 'ebony', 'artdeco', 'florentine']);
+  const frame = validFrames.has(frameRaw) ? frameRaw : '';
 
   const lines = [
     '---',
@@ -135,6 +138,7 @@ async function main() {
     `status: trending`,
   ];
   if (localImg) lines.push(`image: ${JSON.stringify(localImg)}`);
+  if (frame) lines.push(`frame: ${JSON.stringify(frame)}`);
   lines.push(`tags: ${JSON.stringify(['社区投稿', `@${issueAuthor}`])}`);
   if (sources.length) {
     lines.push('sources:');

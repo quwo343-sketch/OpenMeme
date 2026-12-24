@@ -45,30 +45,32 @@
       gb_need_msg: '请先写下一句留言再发表。',
       gb_relay_hint: '免登录直发中转即将上线，目前可先点右上角「用 GitHub 账号评论 ↗」立刻留言！',
       gb_ok: '🎉 留言发表成功！',
-      modal_title: '向档案馆投稿一条新梗',
-      modal_intro: '无需登录，直接填写即可提交馆长审核；支持抽象、谐音、名场面与黑话。',
-      f_title: '梗名',
+      ledger_dept: 'OPENMEME MUSEUM · ARCHIVE DEPARTMENT',
+      ledger_seal: '入藏登记',
+      modal_title: '藏品入库登记表',
+      modal_intro: '永久开放 · 全球投稿 · 绝不盈利 · 经馆长盖章后正式装裱上墙',
+      f_title: '展品名称',
       p_title: '例如：华强买瓜',
-      f_year: '起源年份',
-      f_region: '归属地区',
-      f_category: '梗类型',
-      f_platform: '发源平台',
-      p_platform: 'B站 / 抖音 / 贴吧…',
-      f_summary: '释义',
-      p_summary: '简洁生动地解释这个梗是什么意思、一般怎么用…',
-      f_origin: '起源考据 / 经典台词（可选）',
-      p_origin: '最早是怎么火起来的？有什么代表性名言？',
-      f_source: '原片或出处链接（可选）',
-      f_author: '你的署名（可选）',
-      p_author: '匿名考古学家',
-      f_image: '贴合梗图（可选，自动压缩上传）',
+      f_year: '出土年代',
+      f_region: '馆藏区域',
+      f_frame: '选配装裱画框（点击挑选）',
+      f_platform: '出土地（发源平台）',
+      p_platform: 'B站 / 抖音 / 贴吧 / YouTube…',
+      f_summary: '展品释义',
+      p_summary: '简明解释这个梗的含义与流行场景…',
+      f_origin: '文物考据 / 经典铭文（可选）',
+      p_origin: '起源背景、代表性台词或名场面…',
+      f_source: '原始出处链接（可选）',
+      f_author: '捐赠人署名（可选）',
+      p_author: '匿名捐赠者',
+      f_image: '附赠展品原图（可选，自动压缩）',
       f_image_pick: '选择本地图片',
-      p_image_url: '或粘贴图片链接 https://...',
-      f_submit_btn: '提交投稿（免登录）',
-      f_submitting: '正在投递至档案馆…',
-      f_dev_hint: '有 GitHub 账号？',
-      modal_cta_issue: '前往 GitHub 表单投稿 ↗',
-      modal_cta_repo: '仓库主页',
+      p_image_url: '或粘贴原图网址 https://...',
+      f_submit_btn: '加盖馆印 · 递交入库登记',
+      f_submitting: '正在递交登记表…',
+      f_dev_hint: '持有 GitHub 账号？',
+      modal_cta_issue: '前往 GitHub 表单登记 ↗',
+      modal_cta_repo: '馆藏仓库',
       f_err_required: '请至少填写「梗名」和「释义」。',
       f_err_unconfigured: '免登录中转服务尚未部署，请暂时点击下方 GitHub 链接投稿。',
       f_ok_msg: '🎉 投稿已成功送达档案馆！馆长审核通过后将自动展示在首页。',
@@ -141,29 +143,31 @@
       gb_need_msg: 'Please write a message first.',
       gb_relay_hint: 'No-login relay is being connected—use "Comment on GitHub ↗" above in the meantime!',
       gb_ok: '🎉 Comment posted!',
-      modal_title: 'Submit a Meme to the Archive',
-      modal_intro: 'No login required. Submit absurdism, puns, viral clips, or slang directly for curator review.',
-      f_title: 'Meme Title',
+      ledger_dept: 'OPENMEME MUSEUM · ARCHIVE DEPARTMENT',
+      ledger_seal: 'ACCESSION',
+      modal_title: 'Artifact Accession Ledger',
+      modal_intro: 'Permanently open & non-profit. Select a palace frame and register your meme for exhibition.',
+      f_title: 'Exhibit Title',
       p_title: 'e.g. Distracted Boyfriend',
-      f_year: 'Year',
-      f_region: 'Region',
-      f_category: 'Category',
-      f_platform: 'Origin Platform',
+      f_year: 'Circa',
+      f_region: 'Collection',
+      f_frame: 'Choose Palace Frame',
+      f_platform: 'Provenance (Platform)',
       p_platform: 'YouTube / TikTok / Reddit…',
       f_summary: 'Overview',
       p_summary: 'Briefly explain what this meme means and how people use it…',
-      f_origin: 'Origin Story / Iconic Quotes (optional)',
+      f_origin: 'Curatorial Note / Quotes (optional)',
       p_origin: 'Where did it start? Any classic quotes?',
       f_source: 'Source URL (optional)',
-      f_author: 'Credit / Handle (optional)',
-      p_author: 'Anonymous',
-      f_image: 'Meme Image (optional, auto-compressed)',
+      f_author: 'Donor Credit (optional)',
+      p_author: 'Anonymous Donor',
+      f_image: 'Exhibit Image (optional, auto-compressed)',
       f_image_pick: 'Choose Image',
       p_image_url: 'Or paste image URL https://...',
-      f_submit_btn: 'Submit (No Login Needed)',
-      f_submitting: 'Submitting to archive…',
+      f_submit_btn: 'Stamp & Submit Accession Form',
+      f_submitting: 'Filing accession record…',
       f_dev_hint: 'Have a GitHub account?',
-      modal_cta_issue: 'Submit via GitHub Form ↗',
+      modal_cta_issue: 'Register via GitHub Form ↗',
       modal_cta_repo: 'Repository',
       f_err_required: 'Please fill in both Meme Title and Overview.',
       f_err_unconfigured: 'Relay endpoint is not configured yet. Please use the GitHub link below.',
@@ -251,6 +255,7 @@
       if (I18N[state.lang][key]) el.setAttribute('placeholder', I18N[state.lang][key]);
     });
     render();
+    renderFramePicker();
     if (state.activeId) openDrawer(state.activeId);
   }
 
@@ -287,25 +292,40 @@
     return html;
   }
 
-  // 4 Real Krea-2 Photorealistic Palace Frames with exact measured inner aperture insets
+  // 6 Ultra-HD RealESRGAN Palace Frames (exact insets updated automatically after cutout)
   const MUSEUM_FRAMES = [
-    { name: 'baroque', file: './assets/museum/frame_baroque.webp', inset: '20.33% 16.75% 20.50% 16.62%' },
-    { name: 'rococo', file: './assets/museum/frame_rococo.webp', inset: '15.67% 12.38% 15.83% 12.25%' },
-    { name: 'victorian', file: './assets/museum/frame_victorian.webp', inset: '17.17% 14.12% 17.67% 13.88%' },
-    { name: 'renaissance', file: './assets/museum/frame_renaissance.webp', inset: '19.67% 15.00% 20.00% 14.88%' },
+    { name: 'louis16', label_zh: '路易十六', label_en: 'Louis XVI', file: './assets/museum/frame_louis16.webp', inset: '15.46% 12.15% 15.83% 12.01%' },
+    { name: 'baroque', label_zh: '巴洛克金', label_en: 'Baroque', file: './assets/museum/frame_baroque.webp', inset: '16.67% 13.26% 16.85% 13.19%' },
+    { name: 'rococo', label_zh: '洛可可', label_en: 'Rococo', file: './assets/museum/frame_rococo.webp', inset: '13.80% 10.69% 13.89% 10.56%' },
+    { name: 'ebony', label_zh: '维多利亚', label_en: 'Ebony', file: './assets/museum/frame_ebony.webp', inset: '9.44% 7.29% 9.54% 7.22%' },
+    { name: 'artdeco', label_zh: '巴黎黑金', label_en: 'Art Deco', file: './assets/museum/frame_artdeco.webp', inset: '8.43% 6.53% 8.61% 6.39%' },
+    { name: 'florentine', label_zh: '佛罗伦萨', label_en: 'Florentine', file: './assets/museum/frame_florentine.webp', inset: '12.13% 9.38% 12.41% 9.31%' },
   ];
 
   function pickFrameForMeme(m) {
-    // Deterministic curated frame variety per exhibit (immortal treasures favor Baroque & Rococo!)
+    if (m.frame) {
+      const explicit = MUSEUM_FRAMES.find((f) => f.name === m.frame);
+      if (explicit) return explicit;
+    }
     let hash = 0;
     for (let i = 0; i < m.id.length; i++) {
       hash = (hash * 31 + m.id.charCodeAt(i)) >>> 0;
     }
-    if (m.status === 'immortal') {
-      const pool = [0, 1, 2, 3];
-      return MUSEUM_FRAMES[pool[hash % pool.length]];
-    }
     return MUSEUM_FRAMES[hash % MUSEUM_FRAMES.length];
+  }
+
+  function renderFramePicker() {
+    const picker = $('#frame-picker');
+    if (!picker) return;
+    const selected = $('#f-frame').value || 'louis16';
+    picker.innerHTML = MUSEUM_FRAMES.map(
+      (f) => `
+        <button type="button" class="frame-opt ${f.name === selected ? 'is-selected' : ''}" data-frame="${f.name}">
+          <img src="${f.file}" alt="${state.lang === 'zh' ? f.label_zh : f.label_en}" />
+          <span>${state.lang === 'zh' ? f.label_zh : f.label_en}</span>
+        </button>
+      `
+    ).join('');
   }
 
   let currentDisplayList = [];
@@ -851,12 +871,12 @@
         title,
         origin_year: year,
         region: $('#f-region').value,
-        category: $('#f-category').value,
+        frame: $('#f-frame').value || 'louis16',
         origin_platform: $('#f-platform').value.trim() || '互联网',
         summary,
         origin_story: $('#f-origin').value.trim(),
         source_url: $('#f-source').value.trim(),
-        author: $('#f-author').value.trim() || 'anonymous',
+        author: $('#f-author').value.trim() || '匿名捐赠者',
         image_url: urlImgInput.value.trim(),
         image_data: compressedImageDataUrl,
       };
@@ -949,6 +969,17 @@
     repoLink.href = repoUrl;
   }
 
+  const framePickerEl = $('#frame-picker');
+  if (framePickerEl) {
+    framePickerEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-frame]');
+      if (!btn) return;
+      $('#f-frame').value = btn.getAttribute('data-frame');
+      renderFramePicker();
+    });
+  }
+
+  renderFramePicker();
   applyTheme();
   applyLanguage();
 })();

@@ -129,6 +129,8 @@ async function handleSubmission(body, env, origin) {
   const validCats = new Set(['abstract', 'homophone', 'video', 'slang', 'image']);
   const category = validCats.has(body.category) ? body.category : 'abstract';
   const platform = sanitize(body.origin_platform, 60) || '互联网';
+  const validFrames = new Set(['louis16', 'baroque', 'rococo', 'ebony', 'artdeco', 'florentine']);
+  const frame = validFrames.has(body.frame) ? body.frame : 'louis16';
   const originStory = sanitize(body.origin_story, 800) || summary;
   const sourceUrl = sanitize(body.source_url, 300);
   const author = sanitize(body.author, 30) || '匿名网友';
@@ -145,7 +147,7 @@ async function handleSubmission(body, env, origin) {
   }
 
   const issueLines = [
-    `> 📮 来自网站免登录投稿（署名：\`${author}\`）`,
+    `> 📮 来自网站免登录投稿（捐赠人：\`${author}\`）`,
     '',
     '### 梗名 / Meme Title',
     title,
@@ -159,8 +161,8 @@ async function handleSubmission(body, env, origin) {
     '### 发源平台 / Origin Platform',
     platform,
     '',
-    '### 梗类型 / Category',
-    category,
+    '### 装裱画框 / Frame',
+    frame,
     '',
     '### 释义 / Overview',
     summary,

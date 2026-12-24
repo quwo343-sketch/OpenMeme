@@ -228,6 +228,7 @@ function main() {
       abstract_level: data.abstract_level,
       status: String(data.status || ''),
       image: data.image ? String(data.image) : '',
+      frame: data.frame ? String(data.frame) : '',
       tags: Array.isArray(data.tags) ? data.tags : [],
       sources: Array.isArray(data.sources) ? data.sources : [],
       summary_zh: sections.summary_zh,

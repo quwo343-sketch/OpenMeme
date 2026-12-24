@@ -1,18 +1,26 @@
 {
+  "frame_louis16": {
+    "file": "./assets/museum/frame_louis16.webp",
+    "inset": "15.46% 12.15% 15.83% 12.01%"
+  },
   "frame_baroque": {
     "file": "./assets/museum/frame_baroque.webp",
-    "inset": "20.33% 16.75% 20.50% 16.62%"
+    "inset": "16.67% 13.26% 16.85% 13.19%"
   },
   "frame_rococo": {
     "file": "./assets/museum/frame_rococo.webp",
-    "inset": "15.67% 12.38% 15.83% 12.25%"
+    "inset": "13.80% 10.69% 13.89% 10.56%"
   },
-  "frame_victorian": {
-    "file": "./assets/museum/frame_victorian.webp",
-    "inset": "17.17% 14.12% 17.67% 13.88%"
+  "frame_ebony": {
+    "file": "./assets/museum/frame_ebony.webp",
+    "inset": "9.44% 7.29% 9.54% 7.22%"
   },
-  "frame_renaissance": {
-    "file": "./assets/museum/frame_renaissance.webp",
-    "inset": "19.67% 15.00% 20.00% 14.88%"
+  "frame_artdeco": {
+    "file": "./assets/museum/frame_artdeco.webp",
+    "inset": "8.43% 6.53% 8.61% 6.39%"
+  },
+  "frame_florentine": {
+    "file": "./assets/museum/frame_florentine.webp",
+    "inset": "12.13% 9.38% 12.41% 9.31%"
   }
 }

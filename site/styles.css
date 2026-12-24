@@ -221,7 +221,7 @@ button {
 
 /* Aristocratic Minimalist Entrance Header */
 .hero {
-  padding: 46px 0 26px;
+  padding: 74px 0 24px;
   text-align: center;
 }
 
@@ -454,7 +454,7 @@ button {
   z-index: 1;
   overflow: hidden;
   background: #F6F2E8;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.28);
 }
 
 .exhibit-aperture img {
@@ -486,25 +486,26 @@ button {
 .exhibit-typo {
   width: 100%;
   height: 100%;
-  padding: 14px 16px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(circle at 50% 42%, #FAF7F0 0%, #EBE3D1 100%);
+  background: radial-gradient(circle at 50% 45%, #FBF8F2 0%, #F1EADC 100%);
   color: #1A1713;
   position: relative;
 }
 
 .exhibit-typo-year {
   position: absolute;
-  top: 7px;
-  left: 9px;
+  top: 10px;
+  left: 12px;
   font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  color: #8A7F6E;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #6B6151;
 }
 
 .exhibit-typo-quote {
@@ -522,60 +523,86 @@ button {
 
 .exhibit-typo-seal {
   position: absolute;
-  bottom: 7px;
-  right: 8px;
-  width: 15px;
-  height: 15px;
+  bottom: 10px;
+  right: 11px;
+  width: 16px;
+  height: 16px;
   border: 1px solid #A93526;
   border-radius: 2px;
   color: #A93526;
   font-family: var(--font-serif);
-  font-size: 8px;
+  font-size: 8.5px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.78;
+  opacity: 0.92;
 }
 
-/* Petite Centered Engraved Museum Nameplate directly below each ornate frame */
+/* Authentic Pinned Ivory & Brushed-Brass Museum Nameplate centered directly below each frame */
 .exhibit-plaque {
   position: relative;
   z-index: 1;
-  margin-top: 12px;
-  width: 66%;
-  max-width: 224px;
-  padding: 8px 12px 7px;
-  background: var(--plaque-bg);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--plaque-border);
+  margin-top: 14px;
+  width: 76%;
+  max-width: 254px;
+  padding: 9px 22px 8px;
+  background: linear-gradient(170deg, #F8F3E8 0%, #EBE2CE 100%);
+  border: 1px solid #C4A056;
   border-radius: 2px;
-  box-shadow: var(--plaque-shadow), inset 0 0 0 1px rgba(242, 218, 151, 0.08);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 2px rgba(255, 252, 244, 0.55),
+    inset 0 0 0 3px rgba(178, 138, 64, 0.25);
   text-align: center;
-  transition: border-color 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
+/* Two miniature antique-brass mounting rivets on left & right of nameplate */
+.exhibit-plaque::before,
+.exhibit-plaque::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F7E1A0 0%, #9E772E 68%, #4F3810 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.exhibit-plaque::before { left: 8px; }
+.exhibit-plaque::after { right: 8px; }
+
 .card:hover .exhibit-plaque {
-  border-color: var(--gold-bright);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(242, 218, 151, 0.55),
+    inset 0 0 0 2px rgba(255, 252, 244, 0.65);
 }
 
 .plaque-title {
-  margin: 0 0 2px;
+  margin: 0 0 3px;
   font-family: var(--font-serif);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink);
-  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #1B1813;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-wrap: balance;
 }
 
 .plaque-subline {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #6B6253;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -586,7 +613,7 @@ button {
   width: 4.5px;
   height: 4.5px;
   border-radius: 50%;
-  background: var(--gold-bright);
+  background: #A93526;
   margin-right: 5px;
   vertical-align: middle;
 }
@@ -826,8 +853,8 @@ button {
 .mona-lamp-wrap {
   position: relative;
   z-index: 4;
-  width: 196px;
-  margin-bottom: -24px;
+  width: 112px;
+  margin-bottom: 14px;
   pointer-events: none;
   display: flex;
   justify-content: center;
@@ -837,20 +864,21 @@ button {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72));
 }
 
+/* Organic, feathered radial golden wash radiating strictly from the bell mouth (zero polygon seams) */
 .mona-lamp-glow {
   position: absolute;
-  top: 56%;
+  top: 158px;
   left: 50%;
   transform: translateX(-50%);
-  width: 560px;
-  height: 380px;
-  background: radial-gradient(ellipse 52% 60% at 50% 0%, rgba(255, 234, 174, 0.24) 0%, rgba(255, 224, 148, 0.08) 45%, transparent 76%);
-  clip-path: polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%);
+  width: 480px;
+  height: 400px;
+  background:
+    radial-gradient(ellipse 18% 12% at 50% 2%, rgba(255, 240, 188, 0.42) 0%, transparent 100%),
+    radial-gradient(ellipse 48% 62% at 50% 6%, rgba(255, 232, 166, 0.22) 0%, rgba(255, 220, 140, 0.08) 46%, transparent 76%);
+  filter: blur(18px);
   pointer-events: none;
   z-index: 3;
 }
@@ -859,7 +887,7 @@ button {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 580px;
+  max-width: 560px;
   aspect-ratio: 4 / 3;
 }
 
@@ -882,14 +910,15 @@ button {
 
 /* Subtle velvet museum stanchion line beneath the Mona Lisa frame */
 .mona-stanchion {
-  margin-top: 28px;
-  width: min(440px, 80%);
+  margin-top: 22px;
+  width: min(440px, 82%);
   display: flex;
   align-items: center;
   gap: 14px;
-  color: rgba(205, 175, 118, 0.55);
+  color: rgba(238, 215, 164, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.88);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -899,7 +928,7 @@ button {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(197, 162, 97, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(224, 190, 122, 0.62), transparent);
 }
 
 /* Authentic Illuminated Museum Wall Plaque (Cartel) beside the painting */
@@ -909,24 +938,39 @@ button {
   border: 1px solid #D8D1C4;
   border-left: 3px solid #B9975B;
   border-radius: 2px;
-  padding: 28px 30px;
+  padding: 20px 24px 18px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  max-height: 76vh;
+  max-height: 82vh;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 151, 91, 0.45) transparent;
   text-align: left;
+}
+
+.mona-plaque-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mona-plaque-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mona-plaque-panel::-webkit-scrollbar-thumb {
+  background: rgba(185, 151, 91, 0.45);
+  border-radius: 3px;
 }
 
 .mona-plaque-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .mona-plaque-creator {
-  margin: 0 0 4px;
-  font-size: 12px;
+  margin: 0 0 3px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #5C564D;
@@ -934,26 +978,28 @@ button {
 }
 
 .mona-plaque-title {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 700;
   line-height: 1.25;
   color: #161513;
 }
 
 .mona-plaque-en {
-  margin: 0 0 8px;
+  margin: 0 0 5px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 14px;
+  font-size: 13.5px;
   color: #5C564D;
+  text-wrap: balance;
 }
 
 .mona-plaque-specs {
   margin: 0;
-  font-size: 12px;
+  font-size: 11.5px;
   color: #7A7368;
+  text-wrap: balance;
 }
 
 .dossier-stamp {
@@ -972,17 +1018,17 @@ button {
 .mona-divider {
   height: 1px;
   background: #DDD6C9;
-  margin: 18px 0;
+  margin: 12px 0;
 }
 
 .dossier-section {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .dossier-section-title {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   color: #847C70;
   text-transform: uppercase;
@@ -990,36 +1036,37 @@ button {
 
 .dossier-text {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.75;
+  font-size: 13.5px;
+  line-height: 1.62;
   color: #24221F;
 }
 
 .dossier-quote {
-  margin: 0 0 8px;
-  padding: 10px 14px;
+  margin: 0 0 6px;
+  padding: 7px 12px;
   border-left: 2px solid #A93526;
   background: #ECE7DC;
   font-family: var(--font-serif);
-  font-size: 14.5px;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: #181715;
 }
 
 .source-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .source-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
+  padding: 6px 10px;
   background: #ECE7DC;
   border: 1px solid #DDD6C9;
   border-radius: 4px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #181715;
   transition: border-color 0.18s ease;
 }
@@ -1035,20 +1082,20 @@ button {
 }
 
 .mona-credit-line {
-  margin: 16px 0 0;
-  padding-top: 14px;
+  margin: 10px 0 0;
+  padding-top: 10px;
   border-top: 1px solid #DDD6C9;
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: #7A7368;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .dossier-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .action-btn {
@@ -1078,7 +1125,7 @@ button {
   }
 }
 
-/* Modal */
+/* Museum Accession Paper Modal (藏品入库登记纸) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1087,39 +1134,100 @@ button {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(17, 16, 14, 0.42);
-  backdrop-filter: blur(4px);
+  background: rgba(8, 13, 14, 0.72);
+  backdrop-filter: blur(6px);
 }
 
-.modal {
-  width: min(580px, 100%);
+.modal-ledger {
+  width: min(640px, 100%);
   max-height: 92vh;
   overflow-y: auto;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 26px 28px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(175deg, #F8F3E7 0%, #EFE7D5 100%);
+  color: #1D1A15;
+  border: 1.5px solid #B6924E;
+  border-radius: 3px;
+  padding: 10px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.62);
 }
 
-.modal-head {
+.ledger-inner {
+  border: 1px solid rgba(154, 121, 58, 0.45);
+  padding: 16px 22px 14px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    rgba(154, 121, 58, 0.055) 29px,
+    rgba(154, 121, 58, 0.055) 30px
+  );
+}
+
+.ledger-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 14px;
+  padding-bottom: 11px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px double #9D7F47;
 }
 
-.modal-head h2 {
-  margin: 0 0 4px;
+.ledger-dept {
+  margin: 0 0 2px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: #7E6E52;
+}
+
+.ledger-title {
+  margin: 0 0 2px;
   font-family: var(--font-serif);
   font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1B1813;
 }
 
-.modal-sub {
+.ledger-sub {
   margin: 0;
+  font-size: 12px;
+  color: #665B49;
+}
+
+.ledger-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ledger-seal {
+  padding: 4px 8px;
+  border: 1.5px solid #A93526;
+  border-radius: 2px;
+  color: #A93526;
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: rotate(-5deg);
+}
+
+.ledger-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  border: 1px solid rgba(120, 102, 70, 0.35);
+  color: #5C5242;
   font-size: 13px;
-  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ledger-close:hover {
+  background: rgba(27, 24, 19, 0.08);
+  color: #1B1813;
 }
 
 .hp-field {
@@ -1130,197 +1238,261 @@ button {
   opacity: 0;
 }
 
-.submit-form {
+.ledger-form {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 10px;
 }
 
 .form-row {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .flex-1 { flex: 1; min-width: 0; }
 .flex-2 { flex: 2; min-width: 0; }
 
-.form-field {
+.ledger-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 
-.field-label {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
+.ledger-label {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 600;
+  color: #463D30;
+  letter-spacing: 0.04em;
 }
 
-.field-label em {
+.ledger-label em {
   font-style: normal;
-  color: var(--accent);
+  color: #A93526;
 }
 
-.submit-form input[type="text"],
-.submit-form input[type="number"],
-.submit-form input[type="url"],
-.submit-form select,
-.submit-form textarea {
+.ledger-form input[type="text"],
+.ledger-form input[type="number"],
+.ledger-form input[type="url"],
+.ledger-form select,
+.ledger-form textarea {
   width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 9px 12px;
-  color: var(--ink);
+  background: rgba(255, 253, 248, 0.68);
+  border: none;
+  border-bottom: 1px solid #B9AB91;
+  border-radius: 2px 2px 0 0;
+  padding: 6px 10px;
+  color: #1B1813;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   outline: none;
-  transition: border-color 0.18s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.submit-form textarea {
+.ledger-form textarea {
   resize: vertical;
-  min-height: 62px;
+  min-height: 44px;
+  border: 1px solid #C8BC9F;
+  border-radius: 2px;
 }
 
-.submit-form input:focus,
-.submit-form select:focus,
-.submit-form textarea:focus {
-  border-color: var(--ink);
+.ledger-form input:focus,
+.ledger-form select:focus,
+.ledger-form textarea:focus {
+  border-color: #8A6524;
+  background: #FFFDF8;
+}
+
+.ledger-form input::placeholder,
+.ledger-form textarea::placeholder {
+  color: #9A8F7A;
+}
+
+/* 6-Frame Visual Picker on the Accession Paper (warm slate mat for high contrast on both gold & dark ebony frames) */
+.frame-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px 0 2px;
+}
+
+.frame-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 5px 5px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(154, 121, 58, 0.35);
+  background: linear-gradient(165deg, #3A4B4B 0%, #2B393A 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 238, 0.14);
+  transition: all 0.18s ease;
+}
+
+.frame-opt:hover {
+  border-color: #C4A056;
+  transform: translateY(-2px);
+}
+
+.frame-opt.is-selected {
+  border-color: #A93526;
+  box-shadow: 0 0 0 2px rgba(169, 53, 38, 0.28);
+}
+
+.frame-opt img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.frame-opt span {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  color: #F4EDE0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .upload-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: stretch;
+  gap: 10px;
 }
 
-.upload-trigger {
+.ledger-upload-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 38px;
-  padding: 0 13px;
-  border-radius: 9px;
-  border: 1px dashed var(--border-strong);
-  background: var(--surface);
-  font-size: 13px;
-  color: var(--ink);
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 2px;
+  border: 1px dashed #9D865C;
+  background: rgba(255, 253, 248, 0.78);
+  font-size: 12.5px;
+  color: #3A3227;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.18s ease;
 }
 
-.upload-trigger:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.ledger-upload-btn:hover {
+  border-color: #A93526;
+  color: #A93526;
 }
 
-.upload-url-input {
+.ledger-form .upload-url-input {
   flex: 1;
-  height: 38px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #C8BC9F;
+  border-radius: 2px;
 }
 
 .upload-preview {
   position: relative;
-  margin-top: 8px;
-  width: 180px;
-  border-radius: 8px;
+  margin-top: 6px;
+  width: 150px;
+  border-radius: 3px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid #B9AB91;
 }
 
 .upload-preview img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
 .upload-remove {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 24px;
-  height: 24px;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: rgba(17, 16, 14, 0.72);
+  background: rgba(17, 16, 14, 0.75);
   color: #fff;
-  font-size: 12px;
+  font-size: 11px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .form-status {
-  padding: 10px 13px;
-  border-radius: 9px;
-  font-size: 13px;
-  line-height: 1.5;
+  padding: 8px 12px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .form-status.is-success {
-  background: rgba(45, 164, 78, 0.1);
-  border: 1px solid rgba(45, 164, 78, 0.35);
-  color: var(--ink);
+  background: rgba(45, 134, 70, 0.12);
+  border: 1px solid rgba(45, 134, 70, 0.45);
+  color: #1D4D2B;
 }
 
 .form-status.is-error {
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  background: rgba(169, 53, 38, 0.09);
+  border: 1px solid rgba(169, 53, 38, 0.45);
+  color: #8E2418;
 }
 
-.modal-cta-row {
-  display: flex;
-  gap: 10px;
-  margin-top: 4px;
+.ledger-actions {
+  margin-top: 2px;
 }
 
-.modal-primary-btn {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 43px;
-  padding: 0 18px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--bg);
+.ledger-submit-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 3px;
+  background: #1B2829;
+  border: 1px solid #B8934D;
+  color: #F3E5BE;
+  font-family: var(--font-serif);
   font-size: 14px;
-  font-weight: 500;
-  transition: opacity 0.18s ease;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  transition: background-color 0.18s ease;
 }
 
-.modal-primary-btn:hover:not(:disabled) {
-  opacity: 0.88;
+.ledger-submit-btn:hover:not(:disabled) {
+  background: #243738;
 }
 
-.modal-primary-btn:disabled {
-  opacity: 0.5;
+.ledger-submit-btn:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-.modal-foot-links {
+.ledger-foot {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--border);
-  font-size: 12.5px;
-  color: var(--ink-muted);
+  border-top: 1px dashed #C7B99D;
+  font-size: 11.5px;
+  color: #776B57;
 }
 
-.modal-foot-links a {
-  color: var(--ink-secondary);
+.ledger-foot a {
+  color: #4A3D2B;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.modal-foot-links a:hover {
-  color: var(--ink);
+@media (max-width: 680px) {
+  .frame-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ledger-inner {
+    padding: 18px 16px;
+  }
 }
 
 /* Footer */

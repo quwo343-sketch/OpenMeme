@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenMeme — 人类互联网梗档案馆</title>
+  <title>OpenMeme — 人类互联网梗博物馆</title>
   <meta name="description" content="OpenMeme: The open-source, Git-powered museum and structured archive of all human internet memes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -167,106 +167,108 @@
     <div class="mona-stage" id="drawer-body"></div>
   </section>
 
-  <!-- Submit Modal -->
+  <!-- Museum Accession Paper Modal (藏品入库登记纸) -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
-    <div class="modal modal-submit" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-head">
-        <div>
-          <h2 id="modal-title" data-i18n="modal_title">向档案馆投稿一条新梗</h2>
-          <p class="modal-sub" data-i18n="modal_intro">无需登录，直接填写即可提交馆长审核；支持抽象、谐音、名场面与黑话。</p>
-        </div>
-        <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
-      </div>
-
-      <form class="submit-form" id="submit-form" novalidate>
-        <!-- Anti-spam honeypot (hidden from humans) -->
-        <input type="text" name="website" id="f-honeypot" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
-
-        <div class="form-row">
-          <label class="form-field flex-2">
-            <span class="field-label"><span data-i18n="f_title">梗名</span> <em>*</em></span>
-            <input type="text" id="f-title" required maxlength="80" placeholder="例如：华强买瓜" data-i18n-placeholder="p_title" />
-          </label>
-          <label class="form-field flex-1">
-            <span class="field-label"><span data-i18n="f_year">起源年份</span> <em>*</em></span>
-            <input type="number" id="f-year" required min="1990" max="2030" value="2025" />
-          </label>
+    <div class="modal modal-ledger" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="ledger-inner">
+        <div class="ledger-head">
+          <div>
+            <p class="mono ledger-dept" data-i18n="ledger_dept">OPENMEME MUSEUM · ARCHIVE DEPARTMENT</p>
+            <h2 id="modal-title" class="ledger-title" data-i18n="modal_title">藏品入库登记表</h2>
+            <p class="ledger-sub" data-i18n="modal_intro">永久开放 · 全球投稿 · 绝不盈利 · 经馆长盖章后正式装裱上墙</p>
+          </div>
+          <div class="ledger-head-right">
+            <span class="ledger-seal" data-i18n="ledger_seal">入藏登记</span>
+            <button class="ledger-close" id="modal-close" aria-label="Close">✕</button>
+          </div>
         </div>
 
-        <div class="form-row">
-          <label class="form-field flex-1">
-            <span class="field-label" data-i18n="f_region">归属地区</span>
-            <select id="f-region">
-              <option value="CN" data-i18n="filter_cn">华语</option>
-              <option value="GLOBAL" data-i18n="filter_global">全球</option>
-            </select>
-          </label>
-          <label class="form-field flex-1">
-            <span class="field-label" data-i18n="f_category">梗类型</span>
-            <select id="f-category">
-              <option value="abstract" data-i18n="cat_abstract">抽象</option>
-              <option value="homophone" data-i18n="cat_homophone">谐音空耳</option>
-              <option value="video" data-i18n="cat_video">视频名场面</option>
-              <option value="slang" data-i18n="cat_slang">黑话文学</option>
-              <option value="image" data-i18n="cat_image">图像表情</option>
-            </select>
-          </label>
-          <label class="form-field flex-1">
-            <span class="field-label" data-i18n="f_platform">发源平台</span>
-            <input type="text" id="f-platform" maxlength="50" placeholder="B站 / 抖音 / 贴吧…" data-i18n-placeholder="p_platform" />
-          </label>
-        </div>
+        <form class="ledger-form" id="submit-form" novalidate>
+          <input type="text" name="website" id="f-honeypot" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
 
-        <label class="form-field">
-          <span class="field-label"><span data-i18n="f_summary">释义</span> <em>*</em></span>
-          <textarea id="f-summary" required rows="2" maxlength="400" placeholder="简洁生动地解释这个梗是什么意思、一般怎么用…" data-i18n-placeholder="p_summary"></textarea>
-        </label>
-
-        <label class="form-field">
-          <span class="field-label" data-i18n="f_origin">起源考据 / 经典台词（可选）</span>
-          <textarea id="f-origin" rows="2" maxlength="800" placeholder="最早是怎么火起来的？有什么代表性名言？" data-i18n-placeholder="p_origin"></textarea>
-        </label>
-
-        <div class="form-row">
-          <label class="form-field flex-2">
-            <span class="field-label" data-i18n="f_source">原片或出处链接（可选）</span>
-            <input type="url" id="f-source" maxlength="300" placeholder="https://..." />
-          </label>
-          <label class="form-field flex-1">
-            <span class="field-label" data-i18n="f_author">你的署名（可选）</span>
-            <input type="text" id="f-author" maxlength="30" placeholder="匿名考古学家" data-i18n-placeholder="p_author" />
-          </label>
-        </div>
-
-        <div class="form-field">
-          <span class="field-label" data-i18n="f_image">贴合梗图（可选，自动压缩上传）</span>
-          <div class="upload-row">
-            <label class="upload-trigger" for="f-image-file">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-              <span id="upload-label" data-i18n="f_image_pick">选择本地图片</span>
-              <input type="file" id="f-image-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          <div class="form-row">
+            <label class="ledger-field flex-2">
+              <span class="ledger-label"><span data-i18n="f_title">展品名称</span> <em>*</em></span>
+              <input type="text" id="f-title" required maxlength="80" placeholder="例如：华强买瓜" data-i18n-placeholder="p_title" />
             </label>
-            <input type="url" id="f-image-url" class="upload-url-input" maxlength="400" placeholder="或粘贴图片链接 https://..." data-i18n-placeholder="p_image_url" />
+            <label class="ledger-field flex-1">
+              <span class="ledger-label"><span data-i18n="f_year">出土年代</span> <em>*</em></span>
+              <input type="number" id="f-year" required min="1990" max="2030" placeholder="2025" />
+            </label>
           </div>
-          <div class="upload-preview" id="upload-preview" hidden>
-            <img id="upload-preview-img" alt="Preview" />
-            <button type="button" class="upload-remove" id="upload-remove" aria-label="Remove image">✕</button>
+
+          <div class="form-row">
+            <label class="ledger-field flex-1">
+              <span class="ledger-label" data-i18n="f_region">馆藏区域</span>
+              <select id="f-region">
+                <option value="CN" data-i18n="filter_cn">华语</option>
+                <option value="GLOBAL" data-i18n="filter_global">全球</option>
+              </select>
+            </label>
+            <label class="ledger-field flex-2">
+              <span class="ledger-label" data-i18n="f_platform">出土地（发源平台）</span>
+              <input type="text" id="f-platform" maxlength="50" placeholder="B站 / 抖音 / 贴吧 / YouTube…" data-i18n-placeholder="p_platform" />
+            </label>
           </div>
-        </div>
 
-        <div class="form-status" id="form-status" hidden></div>
+          <!-- Visual 6-Palace-Frame Picker -->
+          <div class="ledger-field">
+            <span class="ledger-label" data-i18n="f_frame">选配装裱画框（点击挑选）</span>
+            <input type="hidden" id="f-frame" value="louis16" />
+            <div class="frame-picker" id="frame-picker"></div>
+          </div>
 
-        <div class="modal-cta-row">
-          <button type="submit" class="modal-primary-btn" id="form-submit-btn" data-i18n="f_submit_btn">提交投稿（免登录）</button>
-        </div>
+          <label class="ledger-field">
+            <span class="ledger-label"><span data-i18n="f_summary">展品释义</span> <em>*</em></span>
+            <textarea id="f-summary" required rows="2" maxlength="400" placeholder="简明解释这个梗的含义与流行场景…" data-i18n-placeholder="p_summary"></textarea>
+          </label>
 
-        <div class="modal-foot-links">
-          <span data-i18n="f_dev_hint">有 GitHub 账号？</span>
-          <a id="github-submit-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_cta_issue">前往 GitHub 表单投稿 ↗</a>
-          <span>·</span>
-          <a id="github-repo-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_cta_repo">仓库主页</a>
-        </div>
-      </form>
+          <label class="ledger-field">
+            <span class="ledger-label" data-i18n="f_origin">文物考据 / 经典铭文（可选）</span>
+            <textarea id="f-origin" rows="2" maxlength="800" placeholder="起源背景、代表性台词或名场面…" data-i18n-placeholder="p_origin"></textarea>
+          </label>
+
+          <div class="form-row">
+            <label class="ledger-field flex-2">
+              <span class="ledger-label" data-i18n="f_source">原始出处链接（可选）</span>
+              <input type="url" id="f-source" maxlength="300" placeholder="https://..." />
+            </label>
+            <label class="ledger-field flex-1">
+              <span class="ledger-label" data-i18n="f_author">捐赠人署名（可选）</span>
+              <input type="text" id="f-author" maxlength="30" placeholder="匿名捐赠者" data-i18n-placeholder="p_author" />
+            </label>
+          </div>
+
+          <div class="ledger-field">
+            <span class="ledger-label" data-i18n="f_image">附赠展品原图（可选，自动压缩）</span>
+            <div class="upload-row">
+              <label class="ledger-upload-btn" for="f-image-file">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span id="upload-label" data-i18n="f_image_pick">选择本地图片</span>
+                <input type="file" id="f-image-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              </label>
+              <input type="url" id="f-image-url" class="upload-url-input" maxlength="400" placeholder="或粘贴原图网址 https://..." data-i18n-placeholder="p_image_url" />
+            </div>
+            <div class="upload-preview" id="upload-preview" hidden>
+              <img id="upload-preview-img" alt="Preview" />
+              <button type="button" class="upload-remove" id="upload-remove" aria-label="Remove image">✕</button>
+            </div>
+          </div>
+
+          <div class="form-status" id="form-status" hidden></div>
+
+          <div class="ledger-actions">
+            <button type="submit" class="ledger-submit-btn" id="form-submit-btn" data-i18n="f_submit_btn">加盖馆印 · 递交入库登记</button>
+          </div>
+
+          <div class="ledger-foot">
+            <span data-i18n="f_dev_hint">持有 GitHub 账号？</span>
+            <a id="github-submit-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_cta_issue">前往 GitHub 表单登记 ↗</a>
+            <span>·</span>
+            <a id="github-repo-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_cta_repo">馆藏仓库</a>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 

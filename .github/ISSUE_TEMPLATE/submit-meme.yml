@@ -53,17 +53,18 @@ body:
     validations:
       required: true
   - type: dropdown
-    id: category
+    id: frame
     attributes:
-      label: 梗类型 / Category
+      label: 装裱画框 / Frame Style
       options:
-        - abstract
-        - homophone
-        - video
-        - slang
-        - image
+        - louis16 (路易十六鎏金细雕框)
+        - baroque (皇家巴洛克卷草金框)
+        - rococo (凡尔赛洛可可月桂金框)
+        - ebony (维多利亚黑檀镶金框)
+        - artdeco (巴黎黑金几何框)
+        - florentine (佛罗伦萨古铜细纹框)
     validations:
-      required: true
+      required: false
   - type: textarea
     id: summary
     attributes:
