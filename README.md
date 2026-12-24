@@ -1,38 +1,50 @@
 <div align="center">
 
-# OpenMeme
+# OpenMeme · 人类互联网梗博物馆
 
-**The Open Archive of Human Memes · 人类互联网梗开源档案馆**
+**The Museum of Human Memes — A Louvre-Style Open-Source Archive of Internet Culture**
 
-*Archiving all human internet culture—absurdism, puns, viral clips, templates, and slang.*
+*Putting humanity's greatest absurdism, puns, viral clips, templates, and slang inside palace gold frames under a museum spotlight.*
 
-> **Our Charter / 馆藏宣言**
->
 > **Permanently Open · Global Submissions · Love & Peace · Strictly Non-Profit · Unity of All People**
 >
-> This repository is permanently open to everyone on Earth. We welcome memes from every language and culture, champion love and peace, remain strictly non-profit with zero ads or paywalls, and celebrate the shared laughter that brings humanity together.
+> Open to everyone on Earth forever. Zero ads, zero paywalls, no login required to submit a meme or sign the global guestbook.
 
-[Live Museum](https://quwo343-sketch.github.io/OpenMeme/) · [简体中文](./README_CN.md) · [Open Dataset](./site/data/memes.json) · [llms.txt](./llms.txt) · [Submit a Meme](./CONTRIBUTING.md)
+### [🏛️ Enter the Live Museum](https://quwo343-sketch.github.io/OpenMeme/) · [简体中文](./README_CN.md) · [Submit a Meme](https://quwo343-sketch.github.io/OpenMeme/) · [Open Dataset](./site/data/memes.json) · [llms.txt](./llms.txt)
+
+<br />
+
+<img src="./docs/preview-gallery.jpg" alt="OpenMeme Grand Gallery Wall" width="100%" />
+
+*Grand Salon Wall — 6 bespoke palace frames (Louis XVI, Baroque, Rococo, Victorian Ebony, Parisian Art Deco, Florentine Gold) with riveted brass plaques.*
+
+<br />
+
+<img src="./docs/preview-spotlight.jpg" alt="OpenMeme Mona Lisa Spotlight Room" width="100%" />
+
+*Mona Lisa Spotlight View — Click any exhibit for an illuminated brass wall sconce, curatorial wall cartel, origin notes, and classic quotes.*
 
 </div>
 
 ---
 
-## Manifesto
+## Why OpenMeme?
 
-1. **Permanently Open** — All archive entries and code remain open-source public cultural heritage forever.
-2. **Global Co-Creation** — Memes from every country, dialect, and subculture are welcome.
-3. **Love, Peace & Global Unity** — We celebrate humor that connects people across borders. Hate speech, harassment, doxxing, and targeted attacks have no place here.
-4. **Strictly Non-Profit** — No commercial paywalls, no intrusive ads, purely built out of love for human internet culture.
+Internet culture vanishes faster than any medium in history. OpenMeme treats every shared joke—from 1998 classics to the latest viral clips—with the deadpan reverence of a European fine-art museum, permanently archived in Git.
+
+- **Louvre-Grade Digital Gallery**: 6 custom ultra-HD palace frames, brushed antique-brass picture lamp, Venetian emerald-slate palace wall, and bilingual UI (`中文` / `EN`).
+- **141+ Curated Exhibits (1998–2025)**: Spanning Chinese and global internet history, pairing iconic visual memes with real archival frames.
+- **No-Login Accession Paper & Global Guestbook**: Anyone on Earth can open the archival **Accession Ledger (`藏品入库登记表`)**, pick their favorite palace frame, attach an image, and submit directly—no GitHub account required.
+- **Git-Powered & AI-Ready**: Every approved submission automatically builds into structured [`site/data/memes.json`](./site/data/memes.json) and [`llms.txt`](./llms.txt).
 
 ---
 
-## Features
+## Charter
 
-- **Minimalist Digital Museum**: Warm archival print design (**Gallery**, **Timeline**, and **Global Guestbook** views), instant search (`/`), **Random Artifact** discovery, light/dark modes, and bilingual UI (`中文` / `EN`).
-- **138+ Curated Artifacts (1998–2025)**: Spanning Chinese and global internet history with verified classic imagery.
-- **Git-Powered & AI-Ready**: Every commit compiles into structured `site/data/memes.json` and `llms.txt`.
-- **Zero-Barrier Submissions & Community Guestbook**: Contribute via GitHub Issue Form, Pull Request, or the site's no-login submission relay.
+1. **Permanently Open** — All archive entries and code remain open-source public cultural heritage forever.
+2. **Global Co-Creation** — Memes from every country, language, and subculture are welcome.
+3. **Love, Peace & Global Unity** — We celebrate laughter that connects humanity across borders. Hate speech, harassment, and targeted attacks have no place here.
+4. **Strictly Non-Profit** — Zero ads, zero paywalls, built purely for the love of human humor.
 
 ---
 
@@ -45,7 +57,7 @@ node scripts/build.mjs --check
 node scripts/build.mjs
 ```
 
-Then open `site/index.html` directly in your browser.
+Then serve `site/` locally or open `site/index.html` in your browser.
 
 ## License
 
