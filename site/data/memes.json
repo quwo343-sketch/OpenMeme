@@ -1,8 +1,8 @@
 {
   "name": "OpenMeme",
   "version": "0.2.0",
-  "generated_at": "2026-12-24T03:02:08.603Z",
-  "count": 138,
+  "generated_at": "2026-12-24T03:15:05.679Z",
+  "count": 141,
   "items": [
     {
       "id": "MEME-CN-2025-001",
@@ -40,6 +40,130 @@
         "“这剧情写进小说里都嫌太假，放在现实里却刚刚好——太抽象了。”"
       ],
       "source_file": "memes/cn/MEME-CN-2025-001.md"
+    },
+    {
+      "id": "MEME-CN-2025-003",
+      "title": "回答我（Look in my eyes）",
+      "title_en": "Answer Me! (Look in My Eyes)",
+      "aliases": [
+        "回！答！我！",
+        "Look in my eyes",
+        "Tell me why",
+        "能能"
+      ],
+      "region": "CN",
+      "origin_year": 2025,
+      "origin_platform": "抖音 / Bilibili",
+      "category": "video",
+      "abstract_level": 5,
+      "status": "trending",
+      "image": "./assets/memes/MEME-CN-2025-003.jpg",
+      "frame": "baroque",
+      "tags": [
+        "咆哮体",
+        "AI二创",
+        "抽象名场面",
+        "抖音爆梗"
+      ],
+      "sources": [
+        {
+          "label": "抖音热梗检索：回答我 Look in my eyes",
+          "platform": "Douyin",
+          "url": "https://www.douyin.com/search/%E5%9B%9E%E7%AD%94%E6%88%91%20look%20in%20my%20eyes"
+        },
+        {
+          "label": "B站二创检索：回答我",
+          "platform": "Bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E5%9B%9E%E7%AD%94%E6%88%91+look+in+my+eyes"
+        }
+      ],
+      "summary_zh": "情绪失控式的灵魂三连质问——“回答我！Look in my eyes! Tell me why!”，凭借瞪大双眼、中英混杂的破防怒吼，成为 2025 年抖音与 B 站全网最洗脑的咆哮拷问体。",
+      "summary_en": "An explosive bilingual interrogation meme (\"Answer me! Look in my eyes! Tell me why!\"), remixed across millions of AI-animated historical-figure skits and comedy videos on Douyin and Bilibili.",
+      "origin_story": "源自游戏主播在直播中因被弹幕质疑而情绪崩溃的激昂怒吼切片。2025 年初被网友结合 AI 对口型技术二创成王羲之、李白、苏轼、诸葛亮等历史名人拍桌质问现代人，甚至引发全国各地文旅官号下场玩梗，彻底破圈。",
+      "quotes": [
+        "“回答我！Look in my eyes! Tell me why, baby why!”",
+        "“说话！！！”"
+      ],
+      "source_file": "memes/cn/MEME-CN-2025-003.md"
+    },
+    {
+      "id": "MEME-CN-2025-004",
+      "title": "如何呢，又能怎",
+      "title_en": "So What? What Can They Do?",
+      "aliases": [
+        "又能怎",
+        "单依纯如何呢",
+        "松弛感嘴替"
+      ],
+      "region": "CN",
+      "origin_year": 2025,
+      "origin_platform": "抖音 / 微博",
+      "category": "slang",
+      "abstract_level": 4,
+      "status": "trending",
+      "image": "./assets/memes/MEME-CN-2025-004.jpg",
+      "frame": "rococo",
+      "tags": [
+        "松弛感",
+        "打工人嘴替",
+        "抖音热梗",
+        "发疯文学"
+      ],
+      "sources": [
+        {
+          "label": "抖音热梗检索：如何呢又能怎",
+          "platform": "Douyin",
+          "url": "https://www.douyin.com/search/%E5%A6%82%E4%BD%95%E5%91%A2%E5%8F%88%E8%83%BD%E6%80%8E"
+        }
+      ],
+      "summary_zh": "2025 年当代年轻人的终极松弛感与“死猪不怕开水烫”式情绪护盾——面对加班、挂科、突发糟心事或外界评头论足，微微扬起下巴淡定回敬一句“如何呢，又能怎”，瞬间把内耗清零。",
+      "summary_en": "The ultimate 2025 Chinese internet mantra of unbothered resilience—shrugging off overtime, stress, or criticism with a cool, theatrical \"So what? What can happen anyway?\"",
+      "origin_story": "出自歌手单依纯在《歌手 2025》舞台上改编演绎《李白》时的即兴念白与歌词段落。因其略带轻蔑又极具洒脱感的眼神和声线，迅速被抖音网友截成表情包与 BGM，席卷职场、校园与日常吐槽场景。",
+      "quotes": [
+        "“如何呢，又能怎？”",
+        "“天塌不下来，又能怎。”"
+      ],
+      "source_file": "memes/cn/MEME-CN-2025-004.md"
+    },
+    {
+      "id": "MEME-CN-2025-005",
+      "title": "高雅人士（企鹅视察）",
+      "title_en": "Distinguished Gentleman (Penguin Inspection)",
+      "aliases": [
+        "高雅人士视察",
+        "高雅企鹅",
+        "高雅人士带伞",
+        "企鹅舞"
+      ],
+      "region": "CN",
+      "origin_year": 2025,
+      "origin_platform": "抖音 / 小红书",
+      "category": "image",
+      "abstract_level": 5,
+      "status": "trending",
+      "image": "./assets/memes/MEME-CN-2025-005.jpg",
+      "frame": "louis16",
+      "tags": [
+        "表情包",
+        "反讽优雅",
+        "抽象美学",
+        "抖音热梗"
+      ],
+      "sources": [
+        {
+          "label": "抖音热梗检索：高雅人士",
+          "platform": "Douyin",
+          "url": "https://www.douyin.com/search/%E9%AB%98%E9%9B%85%E4%BA%BA%E5%A3%AB"
+        }
+      ],
+      "summary_zh": "一只戴着黑礼帽、墨镜、系着领带、叉腰挺肚的 3D 企鹅表情包，专门用来一本正经地反讽自己或朋友“身处离谱抽象现场，但贵族仪式感必须拉满”的装优雅瞬间。",
+      "summary_en": "A deadpan 3D penguin wearing a fedora, dark sunglasses, and a necktie, used across Douyin to ironically radiate \"aristocratic elegance\" in the middle of utterly chaotic or mundane life moments.",
+      "origin_story": "原本是早期网络 3D 企鹅素材，2025 年在抖音被网友配上“高雅人士视察”“高雅人士上线”等反差文案与魔性摇摆《企鹅舞》BGM 后全面爆火，衍生出打伞版、指挥版、耳机版等庞大家族，成为评论区最高频的排面表情包。",
+      "quotes": [
+        "“高雅人士视察。”",
+        "“高雅人士上线，闲杂人等退避。”"
+      ],
+      "source_file": "memes/cn/MEME-CN-2025-005.md"
     },
     {
       "id": "MEME-CN-2024-001",
