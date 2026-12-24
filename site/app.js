@@ -599,7 +599,7 @@
       const seg = (window.location.pathname || '/').split('/').filter(Boolean)[0] || 'OpenMeme';
       return `https://github.com/${owner}/${seg}`;
     }
-    return 'https://github.com/new';
+    return 'https://github.com/quwo343-sketch/OpenMeme';
   }
 
   const repoUrl = resolveRepoUrl();
