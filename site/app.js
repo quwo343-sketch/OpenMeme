@@ -10,7 +10,7 @@
       hero_subtitle: '每一个梗都是一件人类文明展品。永久开放 · 全球投稿 · 爱与和平 · 永不盈利。',
       search_placeholder: '搜索展品名、谐音、台词、展厅或年份…',
       btn_random: '随机巡展',
-      filter_all: '全部',
+      filter_all: '全部馆藏',
       filter_cn: '华语',
       filter_global: '全球',
       cat_all: '不限类型',
@@ -196,10 +196,9 @@
 
   const state = {
     lang: localStorage.getItem('openmeme_lang') || 'zh',
-    theme: localStorage.getItem('openmeme_theme') || 'light',
+    theme: localStorage.getItem('openmeme_theme_v2') || 'dark',
     view: 'gallery',
     region: 'ALL',
-    category: 'ALL',
     query: '',
     items: (window.OPENMEME_DATA && window.OPENMEME_DATA.items) || [],
     activeId: null,
@@ -235,7 +234,7 @@
 
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
-    localStorage.setItem('openmeme_theme', state.theme);
+    localStorage.setItem('openmeme_theme_v2', state.theme);
   }
 
   function applyLanguage() {
@@ -259,7 +258,6 @@
     const q = state.query.trim().toLowerCase();
     return state.items.filter((m) => {
       if (state.region !== 'ALL' && m.region !== state.region) return false;
-      if (state.category !== 'ALL' && m.category !== state.category) return false;
       if (!q) return true;
       const haystack = [
         m.id,
@@ -289,6 +287,25 @@
     return html;
   }
 
+  // Reusable Baroque Palace Carved Gold Corner SVG Ornament
+  const BAROQUE_CORNERS_HTML = ['tl', 'tr', 'bl', 'br']
+    .map(
+      (pos) => `<svg class="frame-corner ${pos}" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M1 1 H38 C28 1 22 5 18 11 C15 6 10 5 6 8 C10 10 11 15 8 18 C5 22 1 28 1 38 Z" fill="url(#g-${pos})" stroke="#4A320D" stroke-width="0.9"/>
+        <path d="M3 3 H27 C19 4 14 8 11 13 C8 16 4 21 3 27 Z" fill="none" stroke="#F8E6AC" stroke-width="0.9" opacity="0.85"/>
+        <circle cx="8.5" cy="8.5" r="2.6" fill="#F6E09B" stroke="#5A3E12" stroke-width="0.8"/>
+        <path d="M14 5 C19 5 23 3 29 3 M5 14 C5 19 3 23 3 29" stroke="#F5DD93" stroke-width="1" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="g-${pos}" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F6E2A2"/>
+            <stop offset="45%" stop-color="#C89E4D"/>
+            <stop offset="100%" stop-color="#6B4C18"/>
+          </linearGradient>
+        </defs>
+      </svg>`
+    )
+    .join('');
+
   let currentDisplayList = [];
 
   function renderGallery(items) {
@@ -311,8 +328,6 @@
       .map((m) => {
         const displayTitle = state.lang === 'zh' ? m.title : m.title_en || m.title;
         const shortId = m.id.replace(/^MEME-/, '');
-        const catLabel = t('cat_map')[m.category] || m.category;
-        const regionLabel = m.region === 'CN' ? (state.lang === 'zh' ? '华语公藏' : 'Chinese Web') : (state.lang === 'zh' ? '全球公藏' : 'Global Web');
         const frameContent = m.image
           ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />`
           : `<div class="exhibit-typo">
@@ -320,23 +335,18 @@
               <p class="exhibit-typo-quote">${escapeHtml((m.quotes && m.quotes[0]) || displayTitle)}</p>
               <span class="exhibit-typo-seal" aria-hidden="true">藏</span>
             </div>`;
-        const treasureBadge =
-          m.status === 'immortal' ? `<span class="plaque-treasure">${escapeHtml(t('status_map').immortal)}</span>` : '';
+        const treasureDot = m.status === 'immortal' ? `<span class="plaque-treasure-dot" aria-hidden="true"></span>` : '';
         return `
           <article class="card" data-id="${escapeHtml(m.id)}" tabindex="0" role="button">
             <div class="exhibit-frame">
+              ${BAROQUE_CORNERS_HTML}
               <div class="exhibit-mat">
                 <div class="exhibit-aperture">${frameContent}</div>
               </div>
             </div>
             <div class="exhibit-plaque">
-              <p class="plaque-origin">${escapeHtml(m.origin_platform)}</p>
-              <h2 class="plaque-title">${escapeHtml(displayTitle)}<span class="plaque-year">${m.origin_year}</span></h2>
-              <p class="plaque-medium">${escapeHtml(catLabel)} · ${escapeHtml(regionLabel)}</p>
-              <p class="plaque-credit">
-                <span>ACC. ${escapeHtml(shortId)}</span>
-                ${treasureBadge}
-              </p>
+              <h2 class="plaque-title">${treasureDot}${escapeHtml(displayTitle)}</h2>
+              <p class="plaque-subline">${m.origin_year} · ${escapeHtml(m.origin_platform)} · ${escapeHtml(shortId)}</p>
             </div>
           </article>
         `;
@@ -380,7 +390,7 @@
                         <h3 class="timeline-item-title">${escapeHtml(title)}</h3>
                         <p class="timeline-item-desc">${escapeHtml(summary)}</p>
                       </div>
-                      <span class="timeline-item-id">${escapeHtml(m.region)} · ${escapeHtml(catLabel)}</span>
+                      <span class="timeline-item-id">${escapeHtml(m.origin_platform)}</span>
                     </div>
                   `;
                 })
@@ -508,7 +518,14 @@
 
     drawerBody.innerHTML = `
       <div class="mona-wall-piece">
+        <div class="picture-lamp" aria-hidden="true">
+          <div class="lamp-mount"></div>
+          <div class="lamp-arm"></div>
+          <div class="lamp-hood"></div>
+        </div>
+        <div class="lamp-beam" aria-hidden="true"></div>
         <div class="mona-frame">
+          ${BAROQUE_CORNERS_HTML}
           <div class="mona-mat">
             <div class="mona-aperture">${artworkHtml}</div>
           </div>
@@ -522,7 +539,7 @@
             <p class="mona-plaque-creator">${escapeHtml(m.origin_platform)} · ${m.origin_year}</p>
             <h2 class="mona-plaque-title" id="drawer-title">${escapeHtml(title)}</h2>
             <p class="mona-plaque-en">${escapeHtml(secondaryTitle)}</p>
-            <p class="mona-plaque-specs">${escapeHtml(catLabel)} · ${escapeHtml(regionLabel)}${m.aliases.length ? ' · ' + m.aliases.slice(0, 3).map(escapeHtml).join(' / ') : ''}</p>
+            <p class="mona-plaque-specs">${escapeHtml(regionLabel)}${m.aliases.length ? ' · ' + m.aliases.slice(0, 3).map(escapeHtml).join(' / ') : ''}</p>
           </div>
           <span class="dossier-stamp">${escapeHtml(statusLabel)}</span>
         </div>
@@ -637,15 +654,6 @@
     render();
   });
 
-  $('#category-filters').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-category]');
-    if (!btn) return;
-    $('#category-filters').querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    state.category = btn.getAttribute('data-category');
-    render();
-  });
-
   searchInput.addEventListener('input', () => {
     state.query = searchInput.value;
     searchClear.hidden = !state.query;
@@ -722,9 +730,7 @@
     searchInput.value = '';
     searchClear.hidden = true;
     state.region = 'ALL';
-    state.category = 'ALL';
     $('#region-filters').querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-region') === 'ALL'));
-    $('#category-filters').querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-category') === 'ALL'));
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
