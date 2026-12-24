@@ -772,8 +772,8 @@
     }
   });
 
-  // Cloudflare Worker relay endpoint for no-login public submissions
-  const SUBMIT_ENDPOINT = '';
+  // Cloudflare Worker relay endpoint for no-login public submissions & guestbook
+  const SUBMIT_ENDPOINT = 'https://openmeme-submit-relay.quwo343.workers.dev';
 
   let compressedImageDataUrl = '';
   const submitForm = $('#submit-form');
