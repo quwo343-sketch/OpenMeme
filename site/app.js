@@ -256,6 +256,7 @@
     });
     render();
     renderFramePicker();
+    syncAllSegments();
     if (state.activeId) openDrawer(state.activeId);
   }
 
@@ -538,6 +539,10 @@
       .join('');
 
     const frame = pickFrameForMeme(m);
+    const specTokens = [regionLabel, ...(m.aliases || []).slice(0, 3)].map(
+      (tok) => `<span class="spec-token">${escapeHtml(tok)}</span>`
+    ).join('<span class="spec-sep" aria-hidden="true">·</span>');
+
     drawerBody.innerHTML = `
       <div class="mona-wall-piece">
         <div class="mona-lamp-wrap" aria-hidden="true">
@@ -557,7 +562,7 @@
             <p class="mona-plaque-creator">${escapeHtml(m.origin_platform)} · ${m.origin_year}</p>
             <h2 class="mona-plaque-title" id="drawer-title">${escapeHtml(title)}</h2>
             <p class="mona-plaque-en">${escapeHtml(secondaryTitle)}</p>
-            <p class="mona-plaque-specs">${escapeHtml(regionLabel)}${m.aliases.length ? ' · ' + m.aliases.slice(0, 3).map(escapeHtml).join(' / ') : ''}</p>
+            <p class="mona-plaque-specs">${specTokens}</p>
           </div>
           <span class="dossier-stamp">${escapeHtml(statusLabel)}</span>
         </div>
@@ -653,6 +658,64 @@
     }
   }
 
+  // Apple-style Sliding Segmented Control Indicator (GPU transform + spring curve)
+  function ensureSegmentIndicator(container) {
+    if (!container) return null;
+    let ind = container.querySelector('.seg-indicator');
+    if (!ind) {
+      ind = document.createElement('span');
+      ind.className = 'seg-indicator';
+      ind.setAttribute('aria-hidden', 'true');
+      container.prepend(ind);
+    }
+    return ind;
+  }
+
+  function syncSegmentIndicator(container, activeSelector) {
+    if (!container) return;
+    const ind = ensureSegmentIndicator(container);
+    const active = container.querySelector(activeSelector);
+    if (!ind || !active) return;
+    const cRect = container.getBoundingClientRect();
+    const aRect = active.getBoundingClientRect();
+    if (aRect.width > 0 && cRect.width > 0) {
+      const left = aRect.left - cRect.left;
+      ind.style.width = `${aRect.width}px`;
+      ind.style.transform = `translateX(${left}px)`;
+      ind.style.opacity = '1';
+    }
+  }
+
+  function syncAllSegments() {
+    const viewNav = $('.view-nav');
+    const regFilters = $('#region-filters');
+    syncSegmentIndicator(viewNav, '.nav-tab.is-active');
+    syncSegmentIndicator(regFilters, '.filter-pill.is-active');
+    requestAnimationFrame(() => {
+      syncSegmentIndicator(viewNav, '.nav-tab.is-active');
+      syncSegmentIndicator(regFilters, '.filter-pill.is-active');
+    });
+  }
+
+  // Observe layout & viewport changes on segmented tracks so pill never drifts across breakpoints
+  if (typeof ResizeObserver !== 'undefined') {
+    const segRo = new ResizeObserver(syncAllSegments);
+    if ($('.view-nav')) segRo.observe($('.view-nav'));
+    if ($('#region-filters')) segRo.observe($('#region-filters'));
+  }
+
+  // Scroll-condensing floating Liquid Glass topbar
+  const topbarEl = $('.topbar');
+  if (topbarEl) {
+    const onScroll = () => {
+      topbarEl.classList.toggle('is-condensed', window.scrollY > 36);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  window.addEventListener('resize', syncAllSegments, { passive: true });
+
   // Event bindings
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -660,6 +723,7 @@
       btn.classList.add('is-active');
       state.view = btn.getAttribute('data-view');
       render();
+      syncAllSegments();
     });
   });
 
@@ -670,6 +734,7 @@
     btn.classList.add('is-active');
     state.region = btn.getAttribute('data-region');
     render();
+    syncAllSegments();
   });
 
   searchInput.addEventListener('input', () => {
@@ -753,6 +818,7 @@
     state.region = 'ALL';
     $('#region-filters').querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-region') === 'ALL'));
     render();
+    syncAllSegments();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
@@ -982,4 +1048,8 @@
   renderFramePicker();
   applyTheme();
   applyLanguage();
+  syncAllSegments();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncAllSegments);
+  }
 })();
