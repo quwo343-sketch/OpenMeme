@@ -2,9 +2,9 @@
 
 # OpenMeme · 人类互联网梗博物馆
 
-**The Museum of Human Memes — A Louvre-Style Open-Source Archive of Internet Culture**
+**The Museum of Human Memes — A Dark Contemporary Fine-Art Archive of Internet Culture**
 
-*Putting humanity's greatest absurdism, puns, viral clips, templates, and slang inside palace gold frames under a museum spotlight.*
+*Putting humanity's greatest absurdism, puns, viral clips, templates, and slang inside museum archival frames under a gallery spotlight.*
 
 > **Permanently Open · Global Submissions · Love & Peace · Strictly Non-Profit · Unity of All People**
 >
@@ -14,15 +14,15 @@
 
 <br />
 
-<img src="./docs/preview-gallery.jpg" alt="OpenMeme Grand Gallery Wall" width="100%" />
+<img src="./docs/preview-gallery.jpg" alt="OpenMeme Dark Contemporary Gallery Wall" width="100%" />
 
-*Grand Salon Wall — 6 bespoke palace frames (Louis XVI, Baroque, Rococo, Victorian Ebony, Parisian Art Deco, Florentine Gold) with riveted brass plaques.*
+*Main Exhibition Hall — Obsidian matte gallery wall, Apple-inspired Liquid Glass navigation, and 6 bespoke archival gallery frames (Anodized Black Aluminum, Smoked Walnut, Brushed Champagne Titanium, Ebony Brass, Space Gray Steel, Natural Oak) with acid-free passe-partout matting.*
 
 <br />
 
-<img src="./docs/preview-spotlight.jpg" alt="OpenMeme Mona Lisa Spotlight Room" width="100%" />
+<img src="./docs/preview-spotlight.jpg" alt="OpenMeme Spotlight Room" width="100%" />
 
-*Mona Lisa Spotlight View — Click any exhibit for an illuminated brass wall sconce, curatorial wall cartel, origin notes, and classic quotes.*
+*Spotlight View — Click any exhibit for an illuminated overhead brass gallery lamp, curatorial wall cartel, origin notes, and classic quotes.*
 
 </div>
 
@@ -30,12 +30,12 @@
 
 ## Why OpenMeme?
 
-Internet culture vanishes faster than any medium in history. OpenMeme treats every shared joke—from 1998 classics to the latest viral clips—with the deadpan reverence of a European fine-art museum, permanently archived in Git.
+Internet culture vanishes faster than any medium in history. OpenMeme treats every shared joke—from 1998 classics to the latest viral clips—with the quiet, restrained craft of a contemporary fine-art museum, permanently archived in Git.
 
-- **Louvre-Grade Digital Gallery**: 6 custom ultra-HD palace frames, brushed antique-brass picture lamp, Venetian emerald-slate palace wall, and bilingual UI (`中文` / `EN`).
-- **141+ Curated Exhibits (1998–2025)**: Spanning Chinese and global internet history, pairing iconic visual memes with real archival frames.
-- **No-Login Accession Paper & Global Guestbook**: Anyone on Earth can open the archival **Accession Ledger (`藏品入库登记表`)**, pick their favorite palace frame, attach an image, and submit directly—no GitHub account required.
-- **Git-Powered & AI-Ready**: Every approved submission automatically builds into structured [`site/data/memes.json`](./site/data/memes.json) and [`llms.txt`](./llms.txt).
+- **Contemporary Gallery Aesthetic**: Obsidian dark-stone wall, Liquid Glass floating controls with spring-sliding segmented navigation, 6 bespoke archival gallery frames, and bilingual UI (`EN` / `中文`).
+- **141+ Curated Exhibits (1998–2025)**: Spanning global and Chinese internet history, pairing iconic visual memes with real archival photographs.
+- **No-Login Accession Paper & Global Guestbook**: Anyone on Earth can open the archival **Accession Ledger (`藏品入库登记表`)**, pick one of the 6 frames, attach an image, and submit directly—no GitHub account required.
+- **Git-Powered & AI-Ready**: Zero frontend frameworks, zero build dependencies (Node.js built-ins only), compiling into [`site/data/memes.json`](./site/data/memes.json) and [`llms.txt`](./llms.txt).
 
 ---
 
