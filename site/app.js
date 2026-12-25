@@ -293,14 +293,14 @@
     return html;
   }
 
-  // 6 Ultra-HD RealESRGAN Palace Frames (exact insets updated automatically after cutout)
+  // 6 Bespoke Contemporary Museum Archival Frames (backward-compatible slugs)
   const MUSEUM_FRAMES = [
-    { name: 'louis16', label_zh: '路易十六', label_en: 'Louis XVI', file: './assets/museum/frame_louis16.webp', inset: '15.46% 12.15% 15.83% 12.01%' },
-    { name: 'baroque', label_zh: '巴洛克金', label_en: 'Baroque', file: './assets/museum/frame_baroque.webp', inset: '16.67% 13.26% 16.85% 13.19%' },
-    { name: 'rococo', label_zh: '洛可可', label_en: 'Rococo', file: './assets/museum/frame_rococo.webp', inset: '13.80% 10.69% 13.89% 10.56%' },
-    { name: 'ebony', label_zh: '维多利亚', label_en: 'Ebony', file: './assets/museum/frame_ebony.webp', inset: '9.44% 7.29% 9.54% 7.22%' },
-    { name: 'artdeco', label_zh: '巴黎黑金', label_en: 'Art Deco', file: './assets/museum/frame_artdeco.webp', inset: '8.43% 6.53% 8.61% 6.39%' },
-    { name: 'florentine', label_zh: '佛罗伦萨', label_en: 'Florentine', file: './assets/museum/frame_florentine.webp', inset: '12.13% 9.38% 12.41% 9.31%' },
+    { name: 'louis16', label_zh: '拉丝黑铝', label_en: 'Black Aluminum' },
+    { name: 'baroque', label_zh: '烟熏胡桃', label_en: 'Smoked Walnut' },
+    { name: 'rococo', label_zh: '钛金香槟', label_en: 'Titanium Gold' },
+    { name: 'ebony', label_zh: '黑檀金线', label_en: 'Ebony Brass' },
+    { name: 'artdeco', label_zh: '深空灰钢', label_en: 'Space Steel' },
+    { name: 'florentine', label_zh: '原木白橡', label_en: 'Gallery Oak' },
   ];
 
   function pickFrameForMeme(m) {
@@ -322,8 +322,10 @@
     picker.innerHTML = MUSEUM_FRAMES.map(
       (f) => `
         <button type="button" class="frame-opt ${f.name === selected ? 'is-selected' : ''}" data-frame="${f.name}">
-          <img src="${f.file}" alt="${state.lang === 'zh' ? f.label_zh : f.label_en}" />
-          <span>${state.lang === 'zh' ? f.label_zh : f.label_en}</span>
+          <span class="picker-mini-frame frame-${f.name}" aria-hidden="true">
+            <span class="picker-mini-mat"><span class="picker-mini-art"></span></span>
+          </span>
+          <span class="frame-opt-label">${state.lang === 'zh' ? f.label_zh : f.label_en}</span>
         </button>
       `
     ).join('');
@@ -362,9 +364,10 @@
         const treasureDot = m.status === 'immortal' ? `<span class="plaque-treasure-dot" aria-hidden="true"></span>` : '';
         return `
           <article class="card" data-id="${escapeHtml(m.id)}" tabindex="0" role="button">
-            <div class="exhibit-frame" style="--frame-inset: ${frame.inset}">
-              <div class="exhibit-aperture">${frameContent}</div>
-              <img class="exhibit-frame-img" src="${frame.file}" alt="" aria-hidden="true" loading="lazy" />
+            <div class="exhibit-frame frame-${frame.name}">
+              <div class="exhibit-mat">
+                <div class="exhibit-aperture">${frameContent}</div>
+              </div>
             </div>
             <div class="exhibit-plaque">
               <h2 class="plaque-title">${treasureDot}${escapeHtml(displayTitle)}</h2>
@@ -549,9 +552,10 @@
           <img class="mona-lamp-img" src="./assets/museum/lamp_brass.webp" alt="" />
         </div>
         <div class="mona-lamp-glow" aria-hidden="true"></div>
-        <div class="mona-frame" style="--frame-inset: ${frame.inset}">
-          <div class="exhibit-aperture">${artworkHtml}</div>
-          <img class="exhibit-frame-img" src="${frame.file}" alt="" aria-hidden="true" />
+        <div class="mona-frame frame-${frame.name}">
+          <div class="exhibit-mat">
+            <div class="exhibit-aperture">${artworkHtml}</div>
+          </div>
         </div>
         <div class="mona-stanchion">${t('stanchion_label')}</div>
       </div>
